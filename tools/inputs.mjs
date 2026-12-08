@@ -5,10 +5,10 @@
 // usage: node tools/inputs.mjs <callDir>
 import fs from 'node:fs';
 import path from 'node:path';
-import { SKILL, readJson } from './lib.mjs';
+import { SKILL, readJson, callDir } from './lib.mjs';
 
-const CALL = process.argv[2];
-if (!CALL) { console.error('usage: node tools/inputs.mjs <callDir>'); process.exit(1); }
+if (!process.argv[2]) { console.error('usage: node tools/inputs.mjs <call name or folder>'); process.exit(1); }
+const CALL = callDir(process.argv[2]);
 const S = readJson(path.join(SKILL, 'standard', 'standard.rep.json'));
 const OUT = path.join(CALL, 'audit', 'inputs');
 fs.mkdirSync(OUT, { recursive: true });

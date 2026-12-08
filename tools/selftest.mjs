@@ -8,6 +8,7 @@
 // ALL CHECKS PASSED only when nothing failed, and the exit code is 0 only then.
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import https from 'node:https';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
@@ -84,15 +85,15 @@ const versionOf = (dep) => {
 // be any version, so that counts as missing rather than passing.
 let playwright = null; let sharp = null;
 const local = (dep) => fs.existsSync(path.join(SKILL, 'node_modules', dep, 'package.json'));
-if (!local('playwright')) fail('playwright', 'not installed in this folder. Run "npm install" in ' + SKILL);
+if (!local('playwright')) fail('playwright', 'not installed in this folder. Run: cd "' + SKILL + '" && npm install');
 else {
   try { playwright = await import('playwright'); ok('playwright ' + versionOf('playwright'), 'installed'); }
-  catch (e) { fail('playwright', 'installed but will not load. Run "npm install" in ' + SKILL + ' (' + firstLine(e.message) + ')'); }
+  catch (e) { fail('playwright', 'installed but will not load. Run: cd "' + SKILL + '" && npm install' + ' (' + firstLine(e.message) + ')'); }
 }
-if (!local('sharp')) fail('sharp', 'not installed in this folder. Run "npm install" in ' + SKILL);
+if (!local('sharp')) fail('sharp', 'not installed in this folder. Run: cd "' + SKILL + '" && npm install');
 else {
   try { sharp = (await import('sharp')).default; ok('sharp ' + versionOf('sharp'), 'installed'); }
-  catch (e) { fail('sharp', 'installed but will not load. Run "npm install" in ' + SKILL + ' (' + firstLine(e.message) + ')'); }
+  catch (e) { fail('sharp', 'installed but will not load. Run: cd "' + SKILL + '" && npm install' + ' (' + firstLine(e.message) + ')'); }
 }
 
 // Nothing below can run without the standard, so stop here rather than print a pile of knock on failures.
@@ -121,6 +122,20 @@ try {
   else ok('cutting the standard', 'the four reading files were written');
 } catch (e) {
   fail('cutting the standard', 'tools/inputs.mjs stopped: ' + firstLine(e.stderr || e.message));
+}
+
+// Claude Code does not keep a cd between commands, so a tool may be started from any folder. Named by
+// its bare name, a call must still be found beside the skill.
+try {
+  const probe = path.join(AUD, 'inputs', 'moves.md');
+  fs.writeFileSync(probe, 'stale');
+  execFileSync(process.execPath, [path.join(SKILL, 'tools', 'inputs.mjs'), '_selftest'], {
+    cwd: os.tmpdir(), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 120000,
+  });
+  if (fs.readFileSync(probe, 'utf8') !== 'stale') ok('a tool run from another folder', 'found the call by its name');
+  else fail('a tool run from another folder', 'did not find the call. Install the skill again, see README.md.');
+} catch (e) {
+  fail('a tool run from another folder', 'stopped: ' + firstLine(e.stderr || e.message));
 }
 
 const PAGE = path.join(AUD, 'page.json');
@@ -155,6 +170,12 @@ for (const [label, spoil, expect] of controls) {
   if (out === null) fail('the gate, on ' + label, 'it let the page through. Install the skill again, see README.md.');
   else if (!out.includes(expect)) fail('the gate, on ' + label, 'it failed, but not for that reason: ' + firstLine(out));
   else ok('the gate, on ' + label, 'refused it, as it should');
+}
+{
+  const out = toolFails('gate.mjs', ['no-such-call', PAGE]);
+  if (out === null) fail('the gate, on a missing call', 'it passed a page with no call to check it against. Install the skill again, see README.md.');
+  else if (!out.includes('no call folder')) fail('the gate, on a missing call', 'it failed, but not for that reason: ' + firstLine(out));
+  else ok('the gate, on a missing call', 'refused it, as it should');
 }
 
 const HTML = path.join(AUD, 'audit.html');
@@ -224,7 +245,7 @@ if (sharp) {
     if (m.width === 926 && m.height === 265) ok('making a frame sheet', 'sharp resized, labelled and joined two frames');
     else fail('making a frame sheet', 'the sheet came out ' + m.width + ' by ' + m.height);
   } catch (e) {
-    fail('making a frame sheet', 'sharp stopped: ' + firstLine(e.message) + '. Run "npm install" again in ' + SKILL);
+    fail('making a frame sheet', 'sharp stopped: ' + firstLine(e.message) + '. Run: cd "' + SKILL + '" && npm install');
   }
 }
 

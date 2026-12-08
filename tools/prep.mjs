@@ -62,8 +62,10 @@ for (const f of fs.readdirSync(shareDir).filter((x) => /^resp-\d+\.txt$/.test(x)
   if (!notesFile && t.includes('"aiNotes"')) notesFile = path.join(shareDir, f);
 }
 if (!cuesFile) {
-  console.error('That share page carried no transcript. Open the link in your own browser: if you');
-  console.error('cannot see a transcript there either, the recording has not finished processing.');
+  console.error('That share page carried no transcript. Open the link in a private (incognito) window. If');
+  console.error('it asks you to sign in, it is not a link anyone can open: copy the share link from the');
+  console.error('recording, or set sharing to anyone with the link, and try again. If it opens but shows');
+  console.error('no transcript, the recording has not finished processing yet.');
   process.exit(2);
 }
 fs.copyFileSync(cuesFile, path.join(OUT, 'cues.json'));

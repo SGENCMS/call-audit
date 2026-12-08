@@ -12,10 +12,16 @@ It runs on your own computer, inside Claude Code.
 
 Open Claude Code and send it this one message:
 
-    Install the call audit skill from https://github.com/SGENCMS/call-audit and run its self test.
+    Install the call audit skill from https://github.com/SGENCMS/call-audit. Read its README with curl from https://raw.githubusercontent.com/SGENCMS/call-audit/main/README.md, follow the "For Claude" section, and run its self test.
 
-Claude checks your computer, installs anything missing and tests the whole thing. It may ask you
-to click Yes on an installer. It is finished when it tells you **ALL CHECKS PASSED**.
+Claude checks your computer, installs anything missing and tests the whole thing. Along the way:
+
+- Claude Code asks you to allow commands and file changes. Choose Yes.
+- On Windows, an installer may ask to make changes to your computer. That prompt can sit flashing
+  in the taskbar: click it and choose Yes.
+- On a Mac, Claude may open a download page for Node or Chrome. Run the installer it points to.
+
+It is finished when Claude tells you **ALL CHECKS PASSED**.
 
 ## Run an audit
 
@@ -28,14 +34,22 @@ A few minutes later the page opens in your browser.
 
 ## Update it
 
-Send Claude: `Update the call audit skill and run its self test.`
+Send Claude: `Update the call audit skill as its README says under "Updating", then run its self test.`
 
 ---
 
 ## For Claude: installing this skill
 
-Do these in order. Check before installing anything, and install only what is missing. Do not tell
-the user it is installed until step 5 passes.
+Rules for every step:
+
+- **On Windows, run every command here with the Bash tool (Git Bash), not PowerShell.** Windows
+  PowerShell does not expand `~` for git and cannot run `&&`.
+- **Claude Code does not keep a `cd` from one command to the next.** Every command below is a single
+  line that works from any folder. Keep each one as one command.
+- **Give installs, `npm install` and the self test the longest timeout, 600000 ms.** An installer
+  waits while the user answers its prompt.
+- Check before installing anything, and install only what is missing. Do not tell the user it is
+  installed until step 5 passes.
 
 ### 1. Node.js 20.9 or newer
 
@@ -43,22 +57,30 @@ Check: `node --version`
 
 If it is missing or older than v20.9:
 
-- **Windows:** `winget install --id OpenJS.NodeJS.LTS -e --accept-source-agreements --accept-package-agreements`
-  (the two flags accept the installer's terms, so ask the user before running it).
+- **Windows:** `winget install --id OpenJS.NodeJS.LTS -e --accept-source-agreements --accept-package-agreements`.
+  The two flags accept the installer's terms, so ask the user first, and tell them to watch for the
+  Windows prompt.
 - **macOS with Homebrew:** `brew install node`
-- **macOS without Homebrew:** open https://nodejs.org for the user and ask them to run the LTS installer.
+- **macOS without Homebrew, or if winget is missing or fails:** open https://nodejs.org for the user
+  and ask them to run the LTS installer.
 
-A shell started before the install may not see `node` yet. Put it on the path inside the same
-command: Windows Git Bash `export PATH="/c/Program Files/nodejs:$PATH"`, macOS
-`export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"`. If it still cannot be found, ask the user to
-restart Claude Code and then say "carry on with the call audit install".
+A shell Claude Code started before the install will not see `node` yet. Until Claude Code is
+restarted, begin every command that runs `node` or `npm` with the path line, inside the same
+command:
+
+- Windows: `export PATH="/c/Program Files/nodejs:$PATH" && node --version`
+- macOS: `export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" && node --version`
+
+If `node` still cannot be found, the user has to restart Claude Code. Tell them to close the terminal
+or VS Code window completely, open it again, start Claude Code, and send the install message from the
+top of this page again. Every step checks before installing, so repeating it is safe.
 
 ### 2. Google Chrome
 
 It has to be Google Chrome. Fathom's video needs the H.264 codec, which Chrome has and the browser
 Playwright downloads for itself does not, and the tools look for Chrome by name.
 
-Chrome is found in any of these places:
+The tools find Chrome in any of these places:
 
 - Windows: `C:/Program Files/Google/Chrome/Application/chrome.exe`,
   `C:/Program Files (x86)/Google/Chrome/Application/chrome.exe`, or
@@ -69,60 +91,74 @@ Chrome is found in any of these places:
 If it is in none of them:
 
 - **Windows:** `winget install --id Google.Chrome -e --accept-source-agreements --accept-package-agreements`
-  (ask the user first, as above).
-- **macOS:** `brew install --cask google-chrome`, or open https://www.google.com/chrome/ for the user.
+  (ask the user first, as above). If winget is missing or fails, open https://www.google.com/chrome/
+  for the user.
+- **macOS:** `brew install --cask google-chrome`, or open https://www.google.com/chrome/ for the
+  user. Ask them to open Chrome once after installing it.
 
-If Chrome is installed somewhere else, set `CALL_AUDIT_CHROME` to the full path of the Chrome program.
+If Chrome is somewhere else, set `CALL_AUDIT_CHROME` to the Chrome program itself: `chrome.exe` on
+Windows, or on a Mac the file inside the app, ending `Google Chrome.app/Contents/MacOS/Google Chrome`.
 
 ### 3. Put the skill in the user's skills folder
 
-It goes in `~/.claude/skills/call-audit`, so `/call-audit` works in every project.
+It goes in `~/.claude/skills/call-audit`, so `/call-audit` works in every project. Look at that
+folder first:
 
-- **Git Bash, macOS, Linux:** `git clone https://github.com/SGENCMS/call-audit.git ~/.claude/skills/call-audit`
-- **PowerShell:** `git clone https://github.com/SGENCMS/call-audit.git "$HOME/.claude/skills/call-audit"`
+- It does not exist: install it as below.
+- It exists and has a `.git` folder: it is already installed. Update it instead (see Updating).
+- It exists without a `.git` folder: it came from the zip. Update it the zip way (see Updating).
 
-If the folder is already there, update it instead: `git -C ~/.claude/skills/call-audit pull`
+**With git.** Always on Windows, where Claude Code runs on Git for Windows:
 
-No git? Download https://github.com/SGENCMS/call-audit/archive/refs/heads/main.zip, unzip it, and
-move what is inside the `call-audit-main` folder into `~/.claude/skills/call-audit`, so `SKILL.md`
-sits directly inside it.
+    mkdir -p ~/.claude/skills && git clone https://github.com/SGENCMS/call-audit.git ~/.claude/skills/call-audit
+
+**On a Mac, check git first** with `xcode-select -p`. If that fails, the Mac's git is only a stub that
+opens an install dialog, so use the zip instead:
+
+    curl -fL -o /tmp/call-audit.zip https://github.com/SGENCMS/call-audit/archive/refs/heads/main.zip && mkdir -p /tmp/call-audit-unzip ~/.claude/skills && unzip -q -o /tmp/call-audit.zip -d /tmp/call-audit-unzip && mv /tmp/call-audit-unzip/call-audit-main ~/.claude/skills/call-audit
 
 ### 4. Install the two libraries
 
-    cd ~/.claude/skills/call-audit
-    npm install
+    cd ~/.claude/skills/call-audit && npm install
 
 About a minute. It installs Playwright, which drives the user's own Chrome, and sharp, which makes
 the sheet of frames. It downloads no browser.
 
 ### 5. Run the self test
 
-From that same folder:
+    cd ~/.claude/skills/call-audit && node tools/selftest.mjs
 
-    node tools/selftest.mjs
-
-It runs a whole audit on a made up sample call, checks the safety gate rejects what it should,
+It runs a whole audit on a made up sample call, checks the safety gate refuses what it should,
 opens the finished page in Chrome, and checks Chrome can play the video format Fathom uses. Nothing
 leaves the machine except one check that fathom.video can be reached.
 
-Every line should start with `ok`. The last line must be `ALL CHECKS PASSED`. A `WARN` line is not
-a failure, but tell the user what it says. A `FAIL` line says what to do: fix it and run the self
-test again.
+Each check prints one line starting `ok`, `WARN` or `FAIL`. **It passed only if the command exits 0
+and its last line starts `ALL CHECKS PASSED`.** A `WARN` line is not a failure, but tell the user
+what it says. A `FAIL` line says what to do: fix it and run the self test again.
 
-If the user has a recording link handy, `node tools/selftest.mjs --live <share link>` also fetches
-that recording end to end, the way a real audit does.
+If the user has a recording link handy, this also fetches that recording end to end, the way a real
+audit does:
+
+    cd ~/.claude/skills/call-audit && node tools/selftest.mjs --live "<share link>"
 
 ### 6. Tell the user
 
 Say it is installed and tested, and that they run it by typing `/call-audit` followed by their
-recording's share link. If `/call-audit` does not show up when they type it, restart Claude Code.
-To see what an audit page looks like, they can open
-`~/.claude/skills/call-audit/calls/_selftest/audit/audit.html`, the page the self test built from
-the made up call.
+recording's share link. If `/call-audit` does not show up when they type it, they need to restart
+Claude Code. Then open the sample page the self test built, so they can see what an audit looks
+like: `start "" ~/.claude/skills/call-audit/calls/_selftest/audit/audit.html` on Windows, or
+`open ~/.claude/skills/call-audit/calls/_selftest/audit/audit.html` on a Mac.
 
 ### Updating
 
+Installed with git:
+
     cd ~/.claude/skills/call-audit && git pull && npm install && node tools/selftest.mjs
+
+Installed from the zip: download it again and copy its files over the folder. This keeps `calls/`,
+which holds the user's audits, and `node_modules/`.
+
+    curl -fL -o /tmp/call-audit.zip https://github.com/SGENCMS/call-audit/archive/refs/heads/main.zip && mkdir -p /tmp/call-audit-unzip && unzip -q -o /tmp/call-audit.zip -d /tmp/call-audit-unzip && cp -R /tmp/call-audit-unzip/call-audit-main/. ~/.claude/skills/call-audit/ && cd ~/.claude/skills/call-audit && npm install && node tools/selftest.mjs
 
 ---
 
@@ -130,8 +166,10 @@ the made up call.
 
 **"Google Chrome was not found"**: install Chrome (step 2), or set `CALL_AUDIT_CHROME` to where it is.
 
-**"That share page carried no transcript"**: open the link in your own browser. If there is no
-transcript there either, the recording has not finished processing. Wait and try again.
+**"That share page carried no transcript"**: open the link in a private (incognito) window. If it
+asks you to sign in, it is not a link anyone can open: copy the share link from the recording, or
+set sharing to anyone with the link, and try again. If it opens but shows no transcript, the
+recording has not finished processing yet. Wait and try again.
 
 **"GATE FAILED"**: the safety check doing its job. Something on the page did not match the
 recording. Claude fixes it and runs it again. Nothing unchecked reaches you.

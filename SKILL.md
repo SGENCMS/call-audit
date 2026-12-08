@@ -17,10 +17,11 @@ you did not say.
 ## Before the first run
 
 ```
-node tools/selftest.mjs
+cd "<this skill's folder>" && node tools/selftest.mjs
 ```
 
 It runs a whole audit on a made up sample call and says plainly what to fix if anything fails.
+It passed only if it exits 0 and its last line starts ALL CHECKS PASSED.
 `node tools/doctor.mjs` is the quick version: it only checks Node, Chrome, the two libraries and the
 standard. Installing is covered in `README.md`.
 
@@ -40,9 +41,17 @@ Or with a transcript you already have:
 
 Follow these in order. Do not skip step 6.
 
-Run every command from this skill's own folder, the one this SKILL.md is in (normally
-`~/.claude/skills/call-audit`). `cd` there first: the tools write each call into `calls/` beside
-them, and every `calls/<name>` path below is relative to that folder.
+Claude Code does not keep a `cd` from one command to the next, so run every step below as ONE
+command that starts in this skill's folder, the one this SKILL.md is in (normally
+`~/.claude/skills/call-audit`), for example:
+
+```
+cd "<this skill's folder>" && node tools/inputs.mjs <name>
+```
+
+The tools find a call by its bare name, so `<name>` and `calls/<name>` both work. Give `prep.mjs`
+and the self test a long timeout (600000 ms): a long recording takes a few minutes to fetch. On
+Windows, use the Bash tool for these commands, not PowerShell.
 
 ### 1. Prepare the call
 
@@ -135,7 +144,7 @@ Rules for the writing:
 node tools/gate.mjs calls/<name> calls/<name>/audit/page.json
 ```
 
-It fails on a quote that is not in the recording, on any price, on anything that belongs to the
+It fails on a quote that is not in the recording, on a price that is not on the packages slide, on anything that belongs to the
 owner's copy of the standard, and on a page that is missing lines. **If it fails, fix the page and
 run it again. Never build a page that has not passed.**
 
@@ -145,7 +154,8 @@ run it again. Never build a page that has not passed.**
 node tools/build-page.mjs calls/<name>
 ```
 
-Then open `calls/<name>/audit/audit.html` in a browser and tell the rep to read it.
+Then open `calls/<name>/audit/audit.html` for the rep (`start "" "<path>"` on Windows,
+`open "<path>"` on a Mac) and tell them to read it.
 
 ## What this cannot do, and you should say so
 

@@ -22,10 +22,30 @@ const CHROME_CANDIDATES = [
   '/opt/google/chrome/chrome',
 ].filter(Boolean);
 
+// A candidate counts only if it is the program itself. A folder, or a Mac .app bundle, passes an
+// existence check and then fails deep inside a launch, so a bundle is turned into the program inside it.
+const asProgram = (p) => (p.endsWith('.app') || p.endsWith('.app/') ? path.join(p, 'Contents/MacOS/Google Chrome') : p);
 export function findChrome() {
-  for (const p of CHROME_CANDIDATES) if (p && fs.existsSync(p)) return p;
+  for (const c of CHROME_CANDIDATES) {
+    if (!c) continue;
+    const p = asProgram(c);
+    try { if (fs.statSync(p).isFile()) return p; } catch { /* not there */ }
+  }
   return null;
 }
+
+// A call can be named by its folder name ("acme"), by "calls/acme", or by a full path. Anything that
+// is not an existing folder is looked for in calls/ beside this skill, so the tools work from
+// whatever folder Claude Code happens to be in: it does not keep a cd from one command to the next.
+export function callDir(arg) {
+  if (fs.existsSync(arg) && fs.statSync(arg).isDirectory()) return path.resolve(arg);
+  const parts = path.normalize(String(arg)).split(path.sep).filter(Boolean);
+  if (parts[0] === 'calls') parts.shift();
+  return path.join(SKILL, 'calls', ...parts);
+}
+
+// A file named relative to this skill's folder still works when the command runs from elsewhere.
+export const skillPath = (p) => (fs.existsSync(p) ? p : path.join(SKILL, p));
 
 export function needChrome() {
   const p = findChrome();

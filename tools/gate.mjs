@@ -9,15 +9,29 @@
 // usage: node tools/gate.mjs <callDir> <page.json>
 import fs from 'node:fs';
 import path from 'node:path';
-import { wordIndex, findQuote, mmss, readJson } from './lib.mjs';
+import { wordIndex, findQuote, mmss, readJson, callDir, skillPath, normWords } from './lib.mjs';
 
-const [CALL, PAGE] = process.argv.slice(2);
-if (!CALL || !PAGE) { console.error('usage: node tools/gate.mjs <callDir> <page.json>'); process.exit(1); }
+const [ARG_CALL, ARG_PAGE] = process.argv.slice(2);
+if (!ARG_CALL || !ARG_PAGE) { console.error('usage: node tools/gate.mjs <call name or folder> <page.json>'); process.exit(1); }
+const CALL = callDir(ARG_CALL);
+const PAGE = skillPath(ARG_PAGE);
 
 const page = readJson(PAGE);
 const cues = path.join(CALL, 'cues.json');
 const hasCues = fs.existsSync(cues);
+const TXT = path.join(CALL, 'transcript.txt');
+// A gate that cannot see the call has nothing to check a quote against, so it must not pass. A call
+// folder named wrong, or looked for from the wrong place, lands here.
+if (!hasCues && !fs.existsSync(TXT)) {
+  console.log('FAIL: no call folder with a transcript at ' + CALL);
+  console.log('');
+  console.log('GATE FAILED with 1 problem. Nothing was written.');
+  process.exit(1);
+}
 const W = hasCues ? wordIndex(cues) : null;
+// Without the recording's timing data a quote is still checked word for word against the transcript
+// file. It just cannot be timed.
+const TW = hasCues ? null : normWords(fs.readFileSync(TXT, 'utf8')).map((w) => ({ w, t: 0 }));
 
 // The recording's two clocks, as prep classified them (clockOf in lib.mjs). When the start was
 // trimmed, every quote also gets its place in the video, because that is the clock a rep scrubs.
@@ -36,7 +50,10 @@ const walkQuotes = (v, p) => {
   if (v && typeof v === 'object') {
     if (typeof v.quote === 'string' && v.quote.trim()) {
       checked++;
-      if (!hasCues) { warns.push(p + ': quote cannot be checked, this call has no timing data'); }
+      if (!hasCues) {
+        if (findQuote(TW, v.quote) === null) fails.push(p + ': this quote is not in the transcript word for word: "' + v.quote.slice(0, 90) + '"');
+        else warns.push(p + ': found in the transcript, but this call has no timing data, so it carries no time');
+      }
       else {
         const t = findQuote(W, v.quote);
         if (t === null) fails.push(p + ': this quote is not in the transcript word for word: "' + v.quote.slice(0, 90) + '"');

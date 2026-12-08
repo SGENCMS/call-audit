@@ -6,10 +6,10 @@
 // out:  <callDir>/audit/audit.html
 import fs from 'node:fs';
 import path from 'node:path';
-import { SKILL, readJson } from './lib.mjs';
+import { SKILL, readJson, callDir } from './lib.mjs';
 
-const CALL = process.argv[2];
-if (!CALL) { console.error('usage: node tools/build-page.mjs <callDir>'); process.exit(1); }
+if (!process.argv[2]) { console.error('usage: node tools/build-page.mjs <call name or folder>'); process.exit(1); }
+const CALL = callDir(process.argv[2]);
 const AUD = path.join(CALL, 'audit');
 const P = readJson(path.join(AUD, 'page.json'));
 const S = readJson(path.join(SKILL, 'standard', 'standard.rep.json'));
