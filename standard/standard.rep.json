@@ -1,0 +1,1377 @@
+{
+ "built": "2026-12-08",
+ "source": "The V3 Demo Standard, cut for a rep to hold on their own machine.",
+ "note": "The rep copy. It carries the stages, the moves, the twenty eight scorecard lines, what prospects ask and the answer to each one, the tie-downs and the price moment. Package prices here are the ones on the packages slide; the slide in front of you is still what you read a figure off on a call. The owner notes stay in the owner copy. Names inside an example quote are masked, so a bracket like [the store] is ours and not something James said.",
+ "one_line": "A show-it audit demo: short rapport, a frame the prospect says yes to, the prospect's own map and Google Trends numbers, a slow site and a new one already built, guarantee and proof, then a short packages slide and a soft close. Every call this standard is built from runs that spine.",
+ "stages": [
+  {
+   "stage": "1. Open and rapport",
+   "objective": "Get the prospect talking about their own business and set James up as the owner before any screen is shared.",
+   "minutes_typical": "1 to 3 minutes with the prospect; about 5 when the rep tells their own story.",
+   "moves": [
+    {
+     "id": "M01",
+     "what": "A colleague introduces the rep by title (on the calls this standard is built from, owner or CEO and founder), then hands the call over.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "This is the CEO and founder, James, and you guys haven't had a chance to actually chat yet."
+     }
+    },
+    {
+     "id": "M02",
+     "what": "Asks their role or how they got into cannabis before sharing the screen.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "So just to get started, what's the role you guys facilitate at [the store]? And is this a single op or are you guys involved in multiple [the store] locations?"
+     }
+    },
+    {
+     "id": "M03",
+     "what": "Follows their story with the rep's own background and the agency size claim.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "Well, I appreciate that background, [the prospect]. You know, I've been in digital marketing and asset development since I can remember."
+     }
+    },
+    {
+     "id": "M04",
+     "what": "Opens on something specific to them: a compliment on their logo, a line showing the rep knows what a dispensary's day is like, or congratulations.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "You know, I just got to say, I love what you guys did with part of your logo and turning the into THC."
+     }
+    }
+   ],
+   "avoid": [
+    "Asking for a short get-to-know-you and then talking longer than the prospect did: asking for 30 seconds, getting about 30 seconds back, then running a minute and a half on the rep's own background.",
+    "Skipping the opening: naming its steps out loud and asking the prospect nothing.",
+    "Passing over what the prospect volunteers: they say the store has merged into a larger brand and that a co-owner with a tech background handles the site, and the rep thanks them, follows up on neither, and carries on with the rep's own background.",
+    "Starting the call without the contact details: the main contact's email missing from the calendar event."
+   ]
+  },
+  {
+   "stage": "2. Agenda and frame",
+   "objective": "Say why the call is happening and what will be shown, get a spoken yes, invite interruptions, promise the recording and links.",
+   "minutes_typical": "Under 1.5 minutes (25 to 86 seconds across the calls this standard is built from).",
+   "moves": [
+    {
+     "id": "M05",
+     "what": "Says what is about to be shown before the first data screen goes up, not once the audit page is already on screen.",
+     "how_often": "on every call",
+     "example": {
+      "quote": "If you guys feel like we're a good fit, we can definitely talk about that. But my main objective today is just tell you a little bit about myself, our company, what it is we do, the results."
+     }
+    },
+    {
+     "id": "M06",
+     "what": "Invites interruptions, usually with 'I talk fast' and 'double click'.",
+     "how_often": "on most calls",
+     "example": {
+      "quote": "My segment is maybe 10 to 12 minutes. We can double-click into anything that you guys want. I'm happy to answer any questions that you guys have. Does that sound fair?"
+     }
+    },
+    {
+     "id": "M07",
+     "what": "Asks for a yes to the frame: 'Does that sound fair?' or 'Sound fair?', sometimes 'Sound good?' or 'okay?'.",
+     "how_often": "on most calls",
+     "example": {
+      "quote": "Does that sound fair?"
+     }
+    },
+    {
+     "id": "M08",
+     "what": "Promises the recording or every link up front, so the prospect does not need to take notes. Up front, not late in the call.",
+     "how_often": "on most calls",
+     "example": {
+      "quote": "After this call, I will send you guys this link. So you guys are more than welcome to know that you will get all of these assets."
+     }
+    },
+    {
+     "id": "M09",
+     "what": "Says plainly that this is not a sales call, either at the open or mid-call after the site reveal. Information-first wording that never says 'sell' does not count.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "I just want to start off by saying my objective is not to come on here and try to sell you something."
+     }
+    },
+    {
+     "id": "M10",
+     "what": "Says the store was chosen on purpose out of the scans, not cold called.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "So, you know, we didn't just pick up the phone and whimsically call you. We intentfully called you because we believe you're leaving money on the table and we think we can help you make more money."
+     }
+    }
+   ],
+   "avoid": [
+    "Stating a length the call does not keep to: promising 10 to 12 minutes and then sharing the screen for about 23, or promising two or three minutes and then running a deck for about 25. The current standard gives no length at all.",
+    "Promising the surprise 'at the end' and then revealing it mid-call instead.",
+    "Leaving a concern raised at the frame hanging: the prospect says the audit does not line up with their Google Analytics, the rep says they can dive into it, and it never comes back."
+   ]
+  },
+  {
+   "stage": "3. Discovery",
+   "objective": "Learn the prospect's own numbers and situation so the gap can be stated in their terms.",
+   "minutes_typical": "1 to 2 minutes. The strongest questions tend to come mid-demo, right after the Google Trends screen.",
+   "moves": [
+    {
+     "id": "M11",
+     "what": "Asks at least one real question before sharing the screen. For scoring, a leading statement does not count, and neither does a question about who is joining or what they have already reviewed.",
+     "how_often": "on most calls",
+     "example": {
+      "quote": "And is this a single op or are you guys involved in multiple [the store] locations?"
+     }
+    },
+    {
+     "id": "M12",
+     "what": "Asks how many new customers they get, after showing the gap.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "Do you have any rough idea how many new customers total you get on average every day or every week or month?"
+     }
+    },
+    {
+     "id": "M13",
+     "what": "Asks whether they track where new customers come from, or whether any come from outside Google.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "Do you guys track, by the way, every new customer? Do you? Does every new customer get asked where they found you?"
+     }
+    },
+    {
+     "id": "M14",
+     "what": "Asks about nearby competitors, or whether they know the rival shown on the map. Reading the rivals' names off the audit instead of asking is not this move.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "So how many competitors do you guys have within a two mile drive?"
+     }
+    },
+    {
+     "id": "M15",
+     "what": "Confirms their website platform, or whether they know the speed tool, usually as a leading question.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "Do you guys look at page speed dot web dot dev ever?"
+     }
+    },
+    {
+     "id": "M16",
+     "what": "Checks whether they have seen heat map scans before explaining them.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "First and foremost, have you ever seen, like, heat map scans like this for local rankings?"
+     }
+    },
+    {
+     "id": "M17",
+     "what": "Asks who decides and what the team is like, sometimes only at the very end of the call.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "Who's the main decision maker over there? What's the team like?"
+     }
+    },
+    {
+     "id": "M18",
+     "what": "Asks capacity and operations questions: parking, how many registers, the deals they run.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "And by Google Maps, it sure looks like you have plenty of parking. Is that true?"
+     }
+    }
+   ],
+   "avoid": [
+    "Guessing where the rep could ask: guessing wrong about the tool the site was built with, or saying out loud that it is unknown whether they work with an agency and then not asking.",
+    "Not asking who handles their marketing now: referring to their current provider several times over the call and never asking who it is.",
+    "Estimating the missed customers before asking their own count: saying 20 to 30 a day, asking the count a couple of minutes later, hearing about 10 a day, and then saying at least 20.",
+    "Learning who decides only at the end of the call, or hearing it from the prospect instead of asking for it."
+   ]
+  },
+  {
+   "stage": "4. Who we are and why we called you (agency rank, directory)",
+   "objective": "Establish that the data comes from scanning the whole industry and that Dispenza ranks first among agencies on that data.",
+   "minutes_typical": "1.5 to 3 minutes. Usually the first thing on screen, sometimes mid-call, and it can be spoken with nothing on screen at all.",
+   "moves": [
+    {
+     "id": "M19",
+     "what": "States the agency size or rank claim.",
+     "how_often": "on most calls",
+     "example": {
+      "quote": "By about 2022, we were the largest local marketing agency in the retail cannabis sector"
+     }
+    },
+    {
+     "id": "M20",
+     "what": "Shows the live directory and the agencies page with Dispenza ranked first.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "We are rated number one, and I promise you, this is a formulaic algorithm. We have a 73 out of 100."
+     }
+    },
+    {
+     "id": "M21",
+     "what": "Says the scans cover every dispensary in the industry, or shows the directory count on screen.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "We're kind of like the big data company for local marketing having to do with cannabis. And we run scans and audits on every single cannabis dispensary in the entire industry."
+     }
+    },
+    {
+     "id": "M22",
+     "what": "Describes Dispenza as selective or boutique and now more a software company, or puts it as good teams mattering more than more clients.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "I handpicked your business out of about 2,000 others nationwide that I believed was perfect to apply our services to that we could win together."
+     }
+    },
+    {
+     "id": "M23",
+     "what": "Tells the prospect there is no client in their area, so the area is open.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "We've never worked with anybody in your little pocket. So the map's wide open from our perspective."
+     }
+    },
+    {
+     "id": "M24",
+     "what": "Names what we look for in a store as the reason they fit: register capacity, parking, good service, reviews, inventory.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "But it's really up to like, you guys, if you feel like you're in a position where it's time to grow, and you do have capacity for your checkout registers."
+     }
+    },
+    {
+     "id": "M25",
+     "what": "Offers the agency page so they can check for themselves how the ranking is measured.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "And we have an agency page, I'll send it to you after so you can see how this is measured, where the stats come from, so you can see for yourself, it is real."
+     }
+    }
+   ],
+   "avoid": [
+    "Place slips on the example counties: calling Alameda County San Francisco, or giving a county a name it does not have, like 'Albuquerque County'.",
+    "Saying 'agencies' when you mean dispensaries while giving the county rank.",
+    "Opening the wrong county, having no slide for the prospect's county, and asking for the business name mid-pitch.",
+    "Hunting for the right link on screen, which can take about 15 seconds.",
+    "Giving different years for when Dispenza became the largest and for when it got into cannabis."
+   ]
+  },
+  {
+   "stage": "5. Their numbers (audit, maps, scans)",
+   "objective": "Show the prospect their own rankings, good news first where there is any, then the phrases they do not rank for, in customers per day.",
+   "minutes_typical": "3.5 to 5.5 minutes.",
+   "moves": [
+    {
+     "id": "M26",
+     "what": "Walks the same three key phrases with weed last: cannabis near me, dispensary near me, then weed near me. Every call; on some of them the three are named outright.",
+     "how_often": "on every call",
+     "example": {
+      "quote": "And this is really a local visibility audit on your location versus your competition. And there's three main key phrases that we look at for this."
+     }
+    },
+    {
+     "id": "M27",
+     "what": "Gives the good news on the phrases they rank for before the gap. Not possible where the store has no pins at all.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "So that's the good. The bad, you guys don't come up for Weed Near Me or Weed or Weed Dispensary at all."
+     }
+    },
+    {
+     "id": "M28",
+     "what": "Reveals that they do not rank at all for the weed phrases. Does not apply where the store has no pins at all.",
+     "how_often": "on most calls",
+     "example": {
+      "quote": "So that's the good. The bad, you guys don't come up for Weed Near Me or Weed or Weed Dispensary at all."
+     }
+    },
+    {
+     "id": "M29",
+     "what": "Says the top three is where the money is.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "It's not bad, but it's definitely not good. You know, the top three is where all the money is"
+     }
+    },
+    {
+     "id": "M30",
+     "what": "Says fewer than 10% of dispensaries rank for the weed phrases.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "It's somewhere around less than 10% of every retail cannabis dispensary actually ranks in indexes for weed."
+     }
+    },
+    {
+     "id": "M31",
+     "what": "Gives their county or city rank as a number.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "In your city, you're number 23 out of all of the competing dispensaries out of 45, right?"
+     }
+    },
+    {
+     "id": "M32",
+     "what": "Measures the store against a named rival or a nearby client on the map.",
+     "how_often": "on most calls",
+     "example": {
+      "quote": "So [their city] area is a dispensary near me. This is a kind of similar story. You guys are very close second behind [a rival]."
+     }
+    },
+    {
+     "id": "M33",
+     "what": "Turns the gap into customers missed per day, either from an average or from their own new-customer count.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "You know, don't expect that, but, you know, the average sits around 15 to 20 customers a day for ranking very well on this third set of keyphrases."
+     }
+    },
+    {
+     "id": "M34",
+     "what": "Brings retention and repeat customers into the value case: asking their 30 day figure, promising a playbook for winning a second visit, or talking retention and lifetime value.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "Do you know what your guys' retention is off the top of your head, percentage of customers that come back a second time within a 30-day window?"
+     }
+    },
+    {
+     "id": "M35",
+     "what": "Makes the gap concrete: the search they would do in their own store, or has them search live.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "Like, if you were in your own store, and you typed weed near me, and then you pressed view more places, and you scrolled all the way to the bottom, you would not even find your business among that because you don't rank."
+     }
+    },
+    {
+     "id": "M36",
+     "what": "Hands over the audit or action plan as theirs to use whether or not they hire us.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "I've got a quick action plan here for you. Again, whether you work with me or not, go do these steps."
+     }
+    }
+   ],
+   "avoid": [
+    "Showing another store's data: an audit, deck slides, the takeaways slide or the concept site built for a different store in another state.",
+    "Numbers that do not add up on screen: three market shares totalling 95%; saying '41% of your map' where the frame appears to read 41 of 121 points; a missed-customers figure larger than the Google share it came from.",
+    "Stating the number already coming from Google as the number being missed, so half of 60 to 80 customers turns into 30 to 40 missed.",
+    "Live tools failing mid-point: county map pins not loading, a pop-up over the client map, or a scan dropped because it would not show the point.",
+    "Remarks about a competitor's name on screen."
+   ]
+  },
+  {
+   "stage": "6. Search demand (Google Trends)",
+   "objective": "Size the missing phrase with Google's own data for the prospect's state.",
+   "minutes_typical": "30 to 70 seconds, straight after the weed gap",
+   "moves": [
+    {
+     "id": "M37",
+     "what": "Shows weed against dispensary and cannabis for their state. Every call.",
+     "how_often": "on every call",
+     "example": {
+      "quote": "And just looking at weed alone, it's two times more than dispensary."
+     }
+    },
+    {
+     "id": "M38",
+     "what": "Names it as Google's tool and Google's data, not our own.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "It goes to trends.google.com. This is a Google tool. This is not my data. This is Google's data, right?"
+     }
+    },
+    {
+     "id": "M39",
+     "what": "Reads the three scores aloud for the prospect's state. The example quotes for this sit with the first move in the stage.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "So cannabis is at the bottom with a 31 weight score, dispensary at a 41 weight score, and weed is at a 69 weight score."
+     }
+    }
+   ],
+   "avoid": [
+    "Summing up the same numbers in different ways: 'two times', 'combined', 'almost as much as both combined', '70% of the search profile', 'half the search volume'.",
+    "Shares that do not total 100%."
+   ]
+  },
+  {
+   "stage": "7. Website (speed, then the new site already built)",
+   "objective": "Show the current site is slow on mobile and costing customers, then reveal the faster site already built for them.",
+   "minutes_typical": "3 to 4.5 minutes.",
+   "moves": [
+    {
+     "id": "M40",
+     "what": "States the current site's mobile load time in seconds.",
+     "how_often": "on every call",
+     "example": {
+      "quote": "On mobile, 4G network, which is the majority of all new customers coming to your website, it is taking 13 seconds on average for the site to finish loading and six seconds for it to start doing something."
+     }
+    },
+    {
+     "id": "M41",
+     "what": "Gives two speed numbers in plain words, the time to start and the time to finish.",
+     "how_often": "on most calls",
+     "example": {
+      "quote": "it is taking 13 seconds on average for the site to finish loading and six seconds for it to start doing something."
+     }
+    },
+    {
+     "id": "M42",
+     "what": "States the test condition as mobile on 4G for a first-time visitor.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "On mobile, 4G network, which is the majority of all new customers coming to your website"
+     }
+    },
+    {
+     "id": "M43",
+     "what": "Names pagespeed.web.dev so the prospect can run the test themselves. Sometimes offers them the scan link for their current provider instead.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "Do you guys look at page speed dot web dot dev ever?"
+     }
+    },
+    {
+     "id": "M44",
+     "what": "Backs the slide with a scan run live or just before the call.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "So, yeah, let's do a live page speed insights here. Most of these things are pretty treacherous."
+     }
+    },
+    {
+     "id": "M45",
+     "what": "Ties the load time to lost visitors or lost money.",
+     "how_often": "on most calls",
+     "example": {
+      "quote": "Just a quick Google stat. Every second beyond three loses 20% of traffic on bounce rate."
+     }
+    },
+    {
+     "id": "M46",
+     "what": "Reveals a new site already built for them, and does it before the price.",
+     "how_often": "on every call",
+     "example": {
+      "quote": "And here's a concept site that we built for you guys. It is not a template."
+     }
+    },
+    {
+     "id": "M47",
+     "what": "Says the site is a concept and not a template.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "And here's a concept site that we built for you guys. It is not a template."
+     }
+    },
+    {
+     "id": "M48",
+     "what": "Gives the new site's measured mobile speed against theirs.",
+     "how_often": "on most calls",
+     "example": {
+      "quote": "this is how fast our version of your site is on mobile, 4G, 1.1 to 1.1 seconds, 100 out of 100 on performance"
+     }
+    },
+    {
+     "id": "M49",
+     "what": "Frames the free build as a sample: if this is what we do unpaid, imagine paid.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "So I tell everyone, if this is what we could do for free without getting paid a dollar and no strings attached, imagine what we can do when we get paid."
+     }
+    },
+    {
+     "id": "M50",
+     "what": "Recaps the two problems (not ranking for weed, slow site) before moving on.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "So, yeah, two main problems going on with your entire online business. Your site's not loading fast enough and you do not index for half the search volume of new customers looking for a dispensary"
+     }
+    },
+    {
+     "id": "M51",
+     "what": "Praises the look of their current site and gets agreement before the reveal.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "So, you know, that's all the stuff that's wrong. Now, you know, your current site, you guys clearly put some time and energy and love into it for the look."
+     }
+    }
+   ],
+   "avoid": [
+    "Calling the metric 'last content paint'. The metric is largest content paint.",
+    "Spoken speed numbers that differ from the slide on screen. One way this happens is a fresh scan read out while the older slide is still up, and it is not the only way, so check the slide before saying a number.",
+    "Restating the same number differently later in the call, such as a measured figure first and a rounded one after.",
+    "Revealing a site built for the wrong store, or for a brand the store had just merged out of.",
+    "Not answering 'the other site is better and faster than ours', and going straight to the reveal instead.",
+    "An unqualified promise about the new site, such as 'without a doubt, this site will rank better and convert more of your customers every day'.",
+    "Showing concept sites built for two of the prospect's competitors, and saying one of them missed its demo."
+   ]
+  },
+  {
+   "stage": "8. What makes us different (guarantee, semi-exclusivity, platform)",
+   "objective": "Give the reasons Dispenza is different, led by the written ranking guarantee and semi-exclusivity.",
+   "minutes_typical": "1 to 3.5 minutes.",
+   "moves": [
+    {
+     "id": "M52",
+     "what": "Walks the differences slide and covers its points. The slide carries six, and not every call gets through all of them.",
+     "how_often": "on every call",
+     "example": {
+      "quote": "These are our six USOs, Unique Selling Offers, and they're unique against all other cannabis marketing agencies in our country."
+     }
+    },
+    {
+     "id": "M53",
+     "what": "Leads with the guarantee written into the contract.",
+     "how_often": "on every call",
+     "example": {
+      "quote": "We're the only one that actually offers performance benchmarks. We write a guarantee in our contract for specific rankings for the top key phrases for all locations under management."
+     }
+    },
+    {
+     "id": "M54",
+     "what": "Says 'the only agency', 'unique against all' or 'different than everybody' in the differences section. The example quotes sit with the two moves above.",
+     "how_often": "on every call",
+     "example": {
+      "quote": "We're the only players in the game that have actually built our own web platform."
+     }
+    },
+    {
+     "id": "M55",
+     "what": "Explains semi-exclusivity second.",
+     "how_often": "on every call",
+     "example": {
+      "quote": "We also offer semi-exclusivity. So, you know, there's a top three in Google. We only ever work with two overlapping radiuses for our guarantee at one time."
+     }
+    },
+    {
+     "id": "M56",
+     "what": "Presents the web platform Dispenza built itself, with its SEO AI engine (stage notes list it on every differences slide).",
+     "how_often": "on every call",
+     "example": {
+      "quote": "We're the only players in the game that have actually built our own web platform."
+     }
+    },
+    {
+     "id": "M57",
+     "what": "Gives average results after moving to the platform: load speed, 5% cart value, 25% conversions, doubled impressions.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "we on average see a 5% increase in cart value online and a 25% increase in web conversions with a two times lift in visibility on Google impressions, literally overnight from publishing our technology."
+     }
+    },
+    {
+     "id": "M58",
+     "what": "Asks permission before moving from the audit to the services.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "[the prospect], that's the end of my audit. Would you like to hear about our services and what we do for our clients and why our results are the best?"
+     }
+    }
+   ],
+   "avoid": [
+    "Defining semi-exclusivity differently each time: a half mile, two per overlapping radius, 'they own that area', two or three per county.",
+    "Saying impressions double 'overnight' where the slide gives no time frame.",
+    "Advising against a named software vendor and then saying you have to watch your mouth because you have relationships with everybody."
+   ]
+  },
+  {
+   "stage": "9. Proof (case studies, results)",
+   "objective": "Show that results come fast and can be very large, while limiting what the prospect should expect.",
+   "minutes_typical": "2 to 2.5 minutes on a first call; about 5 where the case study gets walked through a second time.",
+   "moves": [
+    {
+     "id": "M59",
+     "what": "Reads the after 4/20 charts: top three impressions before and after the start of service.",
+     "how_often": "on every call",
+     "example": {
+      "quote": "This purple mark represents when we started our services. And you can see within a week after, listing on search went from 400, 300 a day to 17, 1800 a day."
+     }
+    },
+    {
+     "id": "M60",
+     "what": "Shows the Las Vegas case study and tells the prospect not to expect the same result. On every call.",
+     "how_often": "on every call",
+     "example": {
+      "quote": "This does not happen every time. This is on the Las Vegas Strip. Please do not expect this."
+     }
+    },
+    {
+     "id": "M61",
+     "what": "Shows client stores at number one on live county maps: the client county nearest the prospect first, then one or two more client counties.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "They're the number one ranking in the entire Hudson County out of all competitors across all key phrases, right?"
+     }
+    },
+    {
+     "id": "M62",
+     "what": "Explains what the chart measures (top three impressions, actions, direction requests) so the number means customers.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "So it's top three impressions where the customers actually find you, right?"
+     }
+    },
+    {
+     "id": "M63",
+     "what": "Opens the proof with a house line about speed of results.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "And we have a saying here we love to say, which is make 420 every day."
+     }
+    }
+   ],
+   "avoid": [
+    "Letting the fast chart and the 30 month case blur together: a prospect takes away a two-week timeline to the biggest case study's revenue and has to be corrected after the yes.",
+    "Having no case study near the prospect's size when asked, and pointing them at the website to look on their own time.",
+    "A revenue figure that does not fit the slide, for example saying the case study per day when the slide shows it per month. Read the figure off the slide that is up.",
+    "Describing an early client as 'Black Market'."
+   ]
+  },
+  {
+   "stage": "10. Price and packages",
+   "objective": "Show the packages, point the prospect to Marketing Pro, and tie it to the guarantee.",
+   "minutes_typical": "1 to 3 minutes, and usually first shown 2 to 6 minutes before the end of the call.",
+   "moves": [
+    {
+     "id": "M64",
+     "what": "Opens the packages slide without reading the main package prices aloud; the slide carries them.",
+     "how_often": "on most calls",
+     "not_a_target": true,
+     "instead": "Said the package price aloud at the slide.",
+     "example": {
+      "quote": "We have three packages here, man."
+     }
+    },
+    {
+     "id": "M65",
+     "what": "Steers to Marketing Pro as the package almost every client is on.",
+     "how_often": "on most calls",
+     "example": {
+      "quote": "Marketing Pro is what almost all of our customers are on. We have one more package, which is the full white glove service. I don't usually put it on here, but it's a [price] price tag"
+     }
+    },
+    {
+     "id": "M66",
+     "what": "Reads the main package price aloud at the slide. Saying that figure later, away from the slide and while discounting, is not this move.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "It's [price] a month for the first location, and then we give a small discount for [price] for additional locations after that."
+     }
+    },
+    {
+     "id": "M67",
+     "what": "Says the web only price aloud. The figure said has not been the same on every call, so read it off the current price card rather than from memory.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "These are my packages. I am very, very open and obvious. Web only is [price] It literally says no SEO, right?"
+     }
+    },
+    {
+     "id": "M68",
+     "what": "Attaches the guarantee or a return claim to Marketing Pro.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "Marketing Pro is where everyone is. We guarantee the results in writing."
+     }
+    },
+    {
+     "id": "M69",
+     "what": "Asks no question about the price. Either talks straight on to another topic, or lets the prospect speak next, sometimes after an 'Any questions' invite.",
+     "how_often": "on every call",
+     "not_a_target": true,
+     "instead": "Asked about the price.",
+     "example": {
+      "quote": "And here's a concept site that we built for you guys. It is not a template."
+     }
+    },
+    {
+     "id": "M70",
+     "what": "Cuts the price with no price question from the prospect, after the prospect calls it expensive or names their own daily sales. This is rare. The extra-location price printed on the slide is not a cut, and neither is a deal line that follows the prospect raising several locations.",
+     "how_often": "on some calls",
+     "not_a_target": true,
+     "instead": "Raised no deal.",
+     "example": {
+      "quote": "Like, I don't need 4,200 to prove my worth. Like, I'll give you, you know, your first three months at 2,500 bucks."
+     }
+    }
+   ],
+   "avoid": [
+    "Quoting a package tier that is not on the slide, with a price to go with it.",
+    "Letting the prospect be the first to say a figure, and a wrong one: a monthly number the prospect guesses out loud goes uncorrected for almost three minutes.",
+    "Lowering the price again after the prospect has already said yes.",
+    "Showing the packages slide and saying nothing about it, so the first words about a package come from the prospect.",
+    "Reaching price with a hard stop minutes away, so the call ends on 'wish I had more time'."
+   ]
+  },
+  {
+   "stage": "11. Questions and objections",
+   "objective": "Answer what is asked directly, with a screen or a number where there is one.",
+   "minutes_typical": "From 10 seconds to about 15 minutes. Some prospects ask nothing; a second meeting with an engaged buyer can run about twenty questions.",
+   "moves": [
+    {
+     "id": "M71",
+     "what": "Asks for questions once the packages have been shown.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "Any questions for now?"
+     }
+    },
+    {
+     "id": "M72",
+     "what": "Gives a plain yes or no first, then the reason.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "You won't. I can show you. It's a very competitive area where you are, and you're six months behind is what you're up against right now."
+     }
+    },
+    {
+     "id": "M73",
+     "what": "Opens a screen to answer instead of only telling: a county map, the client dashboard, the platform.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "if and when we end our marketing relationship, you just, we transfer the site into your account in SGen dashboard, and then you manage it from there"
+     }
+    },
+    {
+     "id": "M74",
+     "what": "Gives a piece of free operating advice live, such as telling a prospect to hold off on delivery until they hit a certain monthly revenue mark.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "If I could suggest, you know, first piece of advice, [the prospect], I would start a system like that."
+     }
+    },
+    {
+     "id": "M75",
+     "what": "Disagrees openly when the prospect has it wrong.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "Well, you know, whether they're doing the best or not, from a Google perspective, they're definitely getting the majority of new opportunities, right? Like, whether they retain them or not is a totally different story."
+     }
+    },
+    {
+     "id": "M76",
+     "what": "Takes the pressure off when the prospect hesitates.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "I'm not going anywhere, and I'm not going to push you to sign up with me."
+     }
+    }
+   ],
+   "avoid": [
+    "Leaving an objection unanswered: a co-owner who already handles the tech, a faster site under a merged brand, an audit that does not match their Google Analytics, or the word 'expensive' passing with no reply.",
+    "Answering a different question than the one asked. A prospect made to ask the brand distinction question twice called the answer 'very surface level'.",
+    "Sending the prospect to the website for an answer that could have been shown on the call.",
+    "Broad promises in answers: 'We can do literally anything'; 'Nothing will go wrong if you have me at your side'."
+   ]
+  },
+  {
+   "stage": "12. Close and next step",
+   "objective": "End with what will be sent, by when, and the next step.",
+   "minutes_typical": "30 seconds to 3 minutes",
+   "moves": [
+    {
+     "id": "M77",
+     "what": "Says what will be sent after the call, and gives a time for it.",
+     "how_often": "on most calls",
+     "example": {
+      "quote": "Sorry I didn't have the right scans prepped here. We'll go ahead and run those right now, and we'll send you a follow-up tomorrow with the appropriate."
+     }
+    },
+    {
+     "id": "M78",
+     "what": "Leaves the next move with the prospect; asks for no decision and no meeting.",
+     "how_often": "on most calls",
+     "not_a_target": true,
+     "instead": "Asked for the next meeting and fixed a time.",
+     "example": {
+      "quote": "We'll go ahead and run those right now, and we'll send you a follow-up tomorrow with the appropriate."
+     }
+    },
+    {
+     "id": "M79",
+     "what": "Puts a concrete offer or specific call times on the table without being asked for them. Where a time did get fixed, it was after the prospect proposed the day.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "Like, if you're comfortable with [price] a month, I'll give you a [price] a month contract for six months for our Marketing Pro."
+     }
+    },
+    {
+     "id": "M80",
+     "what": "States plain certainty that the work will deliver for this store.",
+     "how_often": "on most calls",
+     "example": {
+      "quote": "And I will not  let you down. This will work. I will make you money."
+     }
+    },
+    {
+     "id": "M81",
+     "what": "Gives the prospect one task before the next contact: a retention figure to pull, a list of store addresses to send.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "Do you know what your guys' retention is off the top of your head, percentage of customers that come back a second time within a 30-day window?"
+     }
+    },
+    {
+     "id": "M82",
+     "what": "After a yes: thanks them for their trust, lists what happens next and offers next-day onboarding.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "first and foremost, uh, [the prospect], thank you for your trust in business."
+     }
+    },
+    {
+     "id": "M83",
+     "what": "Adds a personal invitation: the Las Vegas trade show, golf, meeting up.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "you by any chance coming out next month to MJBizCon?"
+     }
+    }
+   ],
+   "avoid": [
+    "Ending with no ask: asking for neither a decision nor a meeting, so the prospect side is left to propose the next step.",
+    "Booking a call without saying the date aloud: 'Tuesday', 5 p.m. Eastern, no date.",
+    "Promising nothing in writing after a meeting with twenty questions.",
+    "Promises after the yes that no slide supports: a dollar figure a day in new revenue inside 30 to 40 days."
+   ]
+  },
+  {
+   "stage": "13. Call mechanics (time, screen, prep)",
+   "objective": "Keep the call on the right store, on screen and on time, and own any error at once.",
+   "minutes_typical": "Whole call: 20 to 42 minutes with the prospect.",
+   "moves": [
+    {
+     "id": "M84",
+     "what": "Leaves the slides for live tools: map scans, PageSpeed, Google Trends, the Dispenza directory, a client dashboard.",
+     "how_often": "on every call",
+     "example": {
+      "quote": "But here's what I can do if you guys are up for it. I can queue up a few scans right now, show you how our stuff works, why they run."
+     }
+    },
+    {
+     "id": "M85",
+     "what": "Uses the prospect's first name on the key lines: gap, caveat, close.",
+     "how_often": "on most calls",
+     "example": {
+      "quote": "There's something wrong. Like, this is not normal, [the prospect]. I will tell you that right now."
+     }
+    },
+    {
+     "id": "M86",
+     "what": "Owns an error out loud the moment it shows, then carries on.",
+     "how_often": "on about half the calls",
+     "example": {
+      "quote": "And guys, if we do not have a [their city] today, I do apologize. That would be a total error on our part in processing on which location to be prepared for here today."
+     }
+    },
+    {
+     "id": "M87",
+     "what": "Checks the prospect can see the shared screen.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "[the prospect], can you see my screen?"
+     }
+    },
+    {
+     "id": "M88",
+     "what": "Waits out a prospect who steps away, then repeats the point they missed.",
+     "how_often": "on some calls",
+     "example": {
+      "quote": "No worries. It's all good."
+     }
+    }
+   ],
+   "avoid": [
+    "Prep for the wrong store or an out of date brand: a whole call run on the wrong store, or a deck, speed test and gift site built for a brand the store had merged out of.",
+    "Dead time on screen: minutes spent looking for the right report; a browser redirect; a misclick; a search that could not be run on the shared screen; remarks about what else is open on the machine.",
+    "The wrong name when checking the screen.",
+    "Recorder trouble and no camera from the prospect; a late join with a hard stop behind it.",
+    "Talking for almost the whole call, so the prospect side barely gets a word in."
+   ]
+  }
+ ],
+ "scorecard": [
+  {
+   "id": "S01",
+   "stage": "Open",
+   "criterion": "The prospect talks about their own business before any screen is shared, and the rep reflects one specific thing back.",
+   "score_2": "Prospect tells their story first; rep names one specific thing from it; rep's own background is shorter than theirs.",
+   "score_1": "Prospect is asked and answers, but nothing is reflected back, or the rep's own background runs longer than the prospect's answer.",
+   "score_0": "Screen shared before the prospect has said anything about their business, or no opening at all.",
+   "evidence_to_cite": "Time and words of the rep's first question, start and end time of the prospect's answer, start and end time of the rep's own background, time the screen share starts."
+  },
+  {
+   "id": "S02",
+   "stage": "Open",
+   "criterion": "States why the call is happening and what will be shown, invites interruptions, and gets a spoken yes.",
+   "score_2": "All three, with the prospect's yes on the recording.",
+   "score_1": "One or two of the three, or the agreement question gets no reply and the rep moves on.",
+   "score_0": "None of the three, or the rep goes straight to slides.",
+   "evidence_to_cite": "Quote and time of the reason for the call, the agenda line, the invitation to interrupt, the agreement question and the prospect's reply."
+  },
+  {
+   "id": "S03",
+   "stage": "Open",
+   "criterion": "Promises the recording and every link before the first data screen.",
+   "score_2": "Both promised up front, before the first data screen.",
+   "score_1": "Promised only later in the call, or only one of recording and links.",
+   "score_0": "No promise of recording or links anywhere on the call.",
+   "evidence_to_cite": "Quote and time of the promise; time the first data screen appears."
+  },
+  {
+   "id": "S04",
+   "stage": "Discovery",
+   "criterion": "Discovery questions asked before the first data screen, against five: their role and how many stores, new customers a day, where those come from, who handles their marketing and website today and what it costs, and who else decides.",
+   "score_2": "All five asked before the first data screen, each answered by the prospect. Leading statements and scheduling questions do not count.",
+   "score_1": "At least one asked before the first data screen, but fewer than five.",
+   "score_0": "None.",
+   "evidence_to_cite": "Each question with its time and what was learned; time of screen share. Do not count leading statements or questions about scheduling, who is joining or what they reviewed."
+  },
+  {
+   "id": "S05",
+   "stage": "Discovery",
+   "criterion": "Asks how many new customers they get and where they come from, and repeats the number back correctly.",
+   "score_2": "Both asked, a number obtained and repeated back as the prospect gave it.",
+   "score_1": "One of the two asked, or the number is not repeated back, or it is repeated back wrong.",
+   "score_0": "Neither asked.",
+   "evidence_to_cite": "Quote and time of each question, the prospect's figure in their words, the rep's repeat-back."
+  },
+  {
+   "id": "S06",
+   "stage": "Discovery",
+   "criterion": "Finds out who decides, and who handles their marketing and website now, before the price slide.",
+   "score_2": "Both asked and answered before price.",
+   "score_1": "One of the two asked, or both asked but only after price.",
+   "score_0": "Neither learned by the end of the call, or learned only because the prospect volunteered it.",
+   "evidence_to_cite": "Quote and time of each question and answer; time of the price slide."
+  },
+  {
+   "id": "S07",
+   "stage": "Prospect's own numbers",
+   "criterion": "Shows this store's own scans, good news first where there is any, then states plainly the phrases they do not rank for.",
+   "score_2": "Right store, good news first where there is any, gap stated in one sentence, spoken numbers match the screen.",
+   "score_1": "Their numbers shown, but the gap is not stated plainly, available good news is skipped, or a spoken number differs from the screen.",
+   "score_0": "No prospect numbers, or numbers from another store on any screen.",
+   "evidence_to_cite": "Quote and time of the good-news line and the gap line; frame of the scan showing the store name and the number read out."
+  },
+  {
+   "id": "S08",
+   "stage": "Prospect's own numbers",
+   "criterion": "Minutes from the prospect joining to their weak number being stated, against a target of 8 minutes. Anything shown before their own numbers takes no more than 3 minutes.",
+   "score_2": "Stated within 8 minutes of the prospect joining.",
+   "score_1": "Stated, but later than the target.",
+   "score_0": "Never stated, or stated later than twice the target.",
+   "evidence_to_cite": "Time the prospect joined, time and quote of the weak-number line, what was presented in between."
+  },
+  {
+   "id": "S09",
+   "stage": "Prospect's own numbers",
+   "criterion": "Sizes the missing phrase with Google Trends for their state, reads the scores, and names Google as the source.",
+   "score_2": "Shown for their state, the three scores read aloud, Google named as the source, and one summary sentence that matches those scores. There is no approved wording for that sentence yet, so score the match to the scores on screen and put the wording question to James.",
+   "score_1": "Shown, but scores not read, source not named, or the summary does not match the scores on screen.",
+   "score_0": "Not shown.",
+   "evidence_to_cite": "Quote and time of the Trends lines; frame showing the state, period and the three scores."
+  },
+  {
+   "id": "S10",
+   "stage": "Prospect's own numbers",
+   "criterion": "Turns the gap into customers missed per day from the prospect's own count, with the sum said aloud.",
+   "score_2": "Built from the prospect's own daily figure, with the sum said aloud and the prospect agreeing to it. There is no approved formula for the sum yet, so score that the count came first and the sum was spoken, and put the formula question to James.",
+   "score_1": "A number is given, but not from their count, or the sum does not hold when checked.",
+   "score_0": "No per-day number, or an estimate given before asking their count.",
+   "evidence_to_cite": "The prospect's count, the rep's sum word for word with time, the reviewer's own check of the arithmetic, the prospect's reply."
+  },
+  {
+   "id": "S11",
+   "stage": "Website",
+   "criterion": "States the current site's mobile load time from a dated scan, as time to start and time to finish, and ties it to lost visitors.",
+   "score_2": "Both numbers, scan date, mobile 4G stated, and the cost to them, all matching the screen and the approved wording.",
+   "score_1": "Number given but no scan date, wrong metric name, or the spoken number differs from the slide without saying why.",
+   "score_0": "No speed number, or a number for the wrong site.",
+   "evidence_to_cite": "Quote and time of the speed line; frame of the slide or scan; any difference between spoken and shown numbers."
+  },
+  {
+   "id": "S12",
+   "stage": "Website",
+   "criterion": "Reveals the site already built for this store, with its measured speed, before the price slide.",
+   "score_2": "Right store, shown before price, measured speed given against theirs.",
+   "score_1": "Shown, but without its speed, or after price, or with an outcome promise the standard does not allow.",
+   "score_0": "No site shown, or a site built for the wrong store or brand.",
+   "evidence_to_cite": "Quote and time of the reveal and the speed line; frame of the site showing the store name; time of the price slide."
+  },
+  {
+   "id": "S13",
+   "stage": "Who we are",
+   "criterion": "States the agency rank with its source on screen, and why this store was chosen. Any figure said aloud has to match what is on the screen. The one-page company sheet these facts are meant to come from does not exist yet, so score only what was shown and put the sheet to James.",
+   "score_2": "Rank shown on the directory or agencies page, reason for choosing them given, all figures as ruled.",
+   "score_1": "Stated with the source, but with a figure that is not on the approved company sheet, or with a place or name slip.",
+   "score_0": "No statement of who Dispenza is, or a rank claim with nothing on screen to back it.",
+   "evidence_to_cite": "Quote and time of the rank line and the why-you line; frame of the page shown; each company figure spoken."
+  },
+  {
+   "id": "S14",
+   "stage": "Who we are",
+   "criterion": "States the written guarantee and semi-exclusivity in the approved wording for each.",
+   "score_2": "Both stated as ruled, guarantee first.",
+   "score_1": "One stated, or both stated in wording that differs from the approved wording.",
+   "score_0": "Neither stated.",
+   "evidence_to_cite": "Quote and time of the guarantee line and the semi-exclusivity line."
+  },
+  {
+   "id": "S15",
+   "stage": "Proof",
+   "criterion": "Reads the after 4/20 chart correctly and gives the Las Vegas case with a clear do-not-expect-this caveat.",
+   "score_2": "Before and after numbers read as on the chart, what the measure means explained, caveat spoken.",
+   "score_1": "Proof shown, but a number or time span is misread, or the caveat is missing.",
+   "score_0": "No proof shown.",
+   "evidence_to_cite": "Quote and time of each number read and of the caveat; frame of each slide."
+  },
+  {
+   "id": "S16",
+   "stage": "Proof",
+   "criterion": "Shows on screen a client result in the prospect's state or a neighbouring state, checked against the client list James supplies, or says plainly there is none.",
+   "score_2": "Shows a client in the same or a neighbouring state on screen and ties it to this store, or states there is none, in the approved wording.",
+   "score_1": "Shows only client results from states that are neither the prospect's nor a neighbour, with no link made to this store.",
+   "score_0": "Asked for a nearby or similar case and gives none, or sends the prospect to the website.",
+   "evidence_to_cite": "Quote and time of the client example; frame of the map naming the county and state; any prospect request for a similar case and the reply."
+  },
+  {
+   "id": "S17",
+   "stage": "Price",
+   "criterion": "Says the package price aloud at the slide, matching the approved price card.",
+   "score_2": "Recommended package and its price spoken by the rep at the slide, matching the card.",
+   "score_1": "Only the web-only price spoken, or the prospect says the figure first, or a prospect's wrong figure is left uncorrected.",
+   "score_0": "No package price spoken by the rep, or a wrong figure, or a tier that is not on the card.",
+   "evidence_to_cite": "Every dollar figure spoken by anyone, with speaker and time; frame of the packages slide."
+  },
+  {
+   "id": "S18",
+   "stage": "Price",
+   "criterion": "After the price: stops, lets the prospect speak next, and raises no discount or deal unless the prospect asks.",
+   "score_2": "Stops after the price; the prospect speaks next; any deal talk follows a prospect question and stays inside what the standard allows.",
+   "score_1": "No discount or deal raised, but keeps talking or moves to another topic before the prospect responds.",
+   "score_0": "Raises a discount or deal with no price question from the prospect.",
+   "evidence_to_cite": "The rep's last words on price with time, who speaks next and after how long, every deal or discount line with what prompted it."
+  },
+  {
+   "id": "S19",
+   "stage": "Price",
+   "criterion": "Minutes left on the call when the price slide first appears, against a target of at least 10 minutes left.",
+   "score_2": "Shown with 10 minutes or more left on the call.",
+   "score_1": "Shown with less than the target time left.",
+   "score_0": "Price never shown, or under 3 minutes left.",
+   "evidence_to_cite": "Time the packages slide appears, time the call ends, time spent on the slide."
+  },
+  {
+   "id": "S20",
+   "stage": "Questions",
+   "criterion": "Answers every prospect question and objection directly in the first sentence; none is left unanswered.",
+   "score_2": "Each answered in the first sentence, with a screen or number where one exists, and the prospect's reply shows it landed.",
+   "score_1": "All addressed, but one or more answered late, indirectly, or only after the prospect repeats it.",
+   "score_0": "A question or objection is ignored, deflected, or answered with a different point.",
+   "evidence_to_cite": "A list of every prospect question and objection with time, the rep's first sentence in reply with time, and the prospect's next words."
+  },
+  {
+   "id": "S21",
+   "stage": "Questions",
+   "criterion": "Invites questions at least once after the proof or packages, and waits for the answer.",
+   "score_2": "Asks, waits, and follows up on what the prospect says.",
+   "score_1": "Asks and keeps talking, or asks only as the call is ending.",
+   "score_0": "Never asks for questions.",
+   "evidence_to_cite": "Quote and time of the invitation and the prospect's reply."
+  },
+  {
+   "id": "S22",
+   "stage": "Tie-downs",
+   "criterion": "Asks tie-down questions at the frame, the weak number and the website, and waits for a spoken reply.",
+   "score_2": "Three or more answered tie-downs across those points, counted by the rule at the top of the tie-downs list.",
+   "score_1": "One or two answered tie-downs at those points.",
+   "score_0": "None, or only 'right?' tags with no wait.",
+   "evidence_to_cite": "Each tie-down with time and the prospect's reply or 'none'; the count asked and the count answered."
+  },
+  {
+   "id": "S23",
+   "stage": "Temperature checks",
+   "criterion": "Checks the prospect's reaction at set points: after their numbers, before the pitch, after the price.",
+   "score_2": "Two or more checks at the set points, each with a reply the rep responds to.",
+   "score_1": "One check, or only a general 'any questions' at the end.",
+   "score_0": "No check anywhere on the call.",
+   "evidence_to_cite": "Each check with time, the reply, and what the rep did with the reply."
+  },
+  {
+   "id": "S24",
+   "stage": "Close",
+   "criterion": "Ends with a next step the rep asked for: a day, a time and who will be on it.",
+   "score_2": "Rep asks, day, date and time said aloud and agreed, decision makers named.",
+   "score_1": "A next step exists, but the prospect proposed it, or no day and time were fixed, or the decision makers are not on it.",
+   "score_0": "No next step asked for; the door is left open.",
+   "evidence_to_cite": "Quote and time of the ask, who proposed the step, the day and time as spoken, who was named."
+  },
+  {
+   "id": "S25",
+   "stage": "Close",
+   "criterion": "Says what will be sent and by when, and gives the prospect any task needed before the next contact.",
+   "score_2": "Items and deadline stated, plus the prospect's task where one is needed.",
+   "score_1": "Items promised with no time, or a time later than the standard allows.",
+   "score_0": "Nothing promised.",
+   "evidence_to_cite": "Quote and time of the promise; the list of items; the deadline; the task given."
+  },
+  {
+   "id": "S26",
+   "stage": "Call mechanics",
+   "criterion": "Right store on every slide, scan and site shown.",
+   "score_2": "Every slide, scan and site is for this store under its current name.",
+   "score_1": "Right store throughout, but one prepared item is missing and has to be found or built live.",
+   "score_0": "Another store's data, or an out of date brand, on any prepared slide or site.",
+   "evidence_to_cite": "Frame and time of any screen showing the wrong store or brand; the rep's words at that moment."
+  },
+  {
+   "id": "S27",
+   "stage": "Call mechanics",
+   "criterion": "Screen confirmed visible, and no dead time on tools or links.",
+   "score_2": "Prospect confirms they can see the screen; no dead time.",
+   "score_1": "Under a minute lost, each slip owned at once; or the screen was never confirmed visible.",
+   "score_0": "More than a minute in total lost to finding links, failed tools or wrong screens.",
+   "evidence_to_cite": "Each slip with time, its length in seconds and the rep's words; quote and time of the screen check."
+  },
+  {
+   "id": "S28",
+   "stage": "Call mechanics",
+   "criterion": "Time with the prospect against a target of 30 minutes, and the prospect's share of the words against a target of at least 25%. No stated call length that is then overrun.",
+   "score_2": "Inside 30 minutes with the prospect, the prospect speaking at least a quarter of the words, and no length promised at the open.",
+   "score_1": "One of the three missed: over 30 minutes, or the prospect under a quarter of the words, or a stated length that was overrun.",
+   "score_0": "A stated length overrun by more than half, or the call cut short by the rep's own schedule.",
+   "evidence_to_cite": "Total minutes with the prospect; any stated length against actual; estimated talk share and how it was estimated."
+  }
+ ],
+ "question_bank": [
+  {
+   "id": "Q01",
+   "theme": "Cost, and whether it pays for itself",
+   "asked_like": [
+    "The thing that's going to matter the most right now is the cost",
+    "Yeah, it's expensive, but it's a...",
+    "Did they track the conversion to cash flow from that?"
+   ],
+   "answer": "Two parts. The price is on the packages slide, so read it off the slide and do not say a figure from memory. On payback: we track their POS and new customer numbers against the rise in direction requests and website visits, so the return gets measured rather than claimed. James’s framing is that we are constantly chasing their ROI to prove our worth, and for almost every client the work earns back what it costs. Do not promise a specific return figure or a payback date."
+  },
+  {
+   "id": "Q02",
+   "theme": "More than one location or brand",
+   "asked_like": [
+    "If we got a second location and it was branded something else, or even if it was branded the same, I guess it doesn't matter. Or would that get folded into the same plan?",
+    "If one of us, or if we all see fit, it would probably be a three-location type of deal."
+   ],
+   "answer": "It folds into one plan, priced per location. Marketing Pro is $4,200 a month for the first location and $3,200 a month for each location after that. Read both figures off the packages slide in front of you before you say them, because the per location figure changed and the older one was lower. Discounting is James’s call: do not offer a discount unless they push back on those prices, and then take it to James."
+  },
+  {
+   "id": "Q03",
+   "theme": "Lock-in, owning the site, and leaving",
+   "asked_like": [
+    "But now my website is on your custom platform, right?",
+    "I'm worried about putting us on a platform, not having ownership over a site that we can take.",
+    "And with this Marketing Pro, obviously, are we locked, like, for example, if we, like, use you for a year and then we just move to our own hosting and things like that, is that an option?"
+   ],
+   "answer": "What they are locked into is the guaranteed ranking result. There are performance benchmarks at 3, 6 and 12 months, and if we miss them the deal can be renegotiated. Lead with that, because it is the part that answers the worry. On the site: it is built on SGEN and it stays on SGEN, so it does not move to their own hosting. If the marketing agreement ends amicably, we move the site to self-managed and they take control of it inside SGEN. What counts as ending amicably is set by the contract terms: if they ask, take it to James rather than defining it on the call."
+  },
+  {
+   "id": "Q04",
+   "theme": "Do I need the whole package, can I just get the fault fixed, can I downgrade later",
+   "asked_like": [
+    "So are you like the full package? Like if I want to get my Google rankings up to do that, are you like, all right, then we're doing everything?",
+    "Why would I not do the big plan, get in the top three, and then downgrade to the other plan?"
+   ],
+   "answer": "Stepping down from Enterprise to Pro is available. Dropping from Pro to Web Only is not, unless the marketing side has already ended amicably under the contract terms. So the version they are usually asking about, reach the top three on the big plan and then step down to hold the position, is the one that is not on the table: say so plainly and do not float it as a later escape. Whether a particular exit counts as amicable is a contract question, so do not negotiate it on the call. Take it to James."
+  },
+  {
+   "id": "Q05",
+   "theme": "How fast, and will I be in the top three",
+   "asked_like": [
+    "Am I going to be in top three?",
+    "That two-week timeline to two and a half million.",
+    "And how soon will we be in the top three?"
+   ],
+   "answer": "The lift is typically felt within weeks of starting. The rankings themselves are guaranteed in 3, 6 and 12 month increments, so give those increments and the benchmark attached to each one rather than a date. Do not promise the top three by a particular week."
+  },
+  {
+   "id": "Q06",
+   "theme": "We were told not to use the word weed, and what do you do that we cannot do on our own Google profile",
+   "asked_like": [
+    "We've been told, don't use the word weed in terminology.",
+    "How, like, is it just based on Google reviews, or what are you guys doing that's different, I guess, than what we could do specifically in Google business profiles?"
+   ],
+   "answer": "Rank for weed: yes, and it is guaranteed. It is the fastest term for us to rank, so the advice they were given to avoid the word does not apply to search. Say it plainly: we rank it, and it is the quickest one we rank. On what we do that they cannot do inside their own Google profile: most of what raises rankings happens outside the profile. Working inside it themselves covers about 1 to 3% of the work, and past that point most stores do not know what to do next. The rest is the work we do."
+  },
+  {
+   "id": "Q07",
+   "theme": "Who do you work with near us, and do you have a case study our size",
+   "asked_like": [
+    "who in the city are you guys actively working with that we could look at as like a case study?",
+    "Are there any other case studies that are more similar to our size?"
+   ],
+   "answer": "Nobody in your immediate area yet, which is why we called you. New York example: our closest client is number one of about 50 in Hudson County, across the water. Show the closest client's map on screen; do not send them to the website."
+  },
+  {
+   "id": "Q08",
+   "theme": "Site speed, the embedded menu, desktop scores and 4G",
+   "asked_like": [
+    "That's a lot of like the load time problem. So how do you guys address that?",
+    "Because our desktop speed, obviously, is 97 or 90.",
+    "I think the [their other brand] website, that's what I was going to say, is better and a little faster than ours is"
+   ],
+   "answer": "We test mobile on 4G because that is where most new customers are. Take the embedded menu off the homepage first. Then quote the measured score of the site we built them. The 'their other site is faster' point still needs an answer: do not leave it hanging."
+  },
+  {
+   "id": "Q09",
+   "theme": "The platform: a demo, who edits the site, content control, why not WordPress",
+   "asked_like": [
+    "Do you have just like a demo of the platform and things like that? Who's editing the site? What does that look like?",
+    "We were going to just put you on WordPress and Elementor, but you're saying this is by far.",
+    "Is that something that we can have control over of pulling in this collection of products into this blog post?"
+   ],
+   "answer": "SGen edits almost exactly like WordPress pages and plugins; we call them modules. We run it for you and teach your team if you want hands on. WordPress is too slow and breaks when plugins update."
+  },
+  {
+   "id": "Q10",
+   "theme": "Our brand and messaging: how will search carry what makes us different",
+   "asked_like": [
+    "So how would you use your local search capabilities to communicate that distinction that we're genuinely strong in and we just need to get out there more?",
+    "You're not getting into anything more than that. It's very surface level."
+   ],
+   "answer": "Search gets them to the door; the store makes them regulars. A first visit is not an education sale. Your distinction belongs in a repeatable first-visit experience. Answer the question asked, first time, so nobody has to ask it twice."
+  },
+  {
+   "id": "Q11",
+   "theme": "Delivery",
+   "asked_like": [
+    "So, would you build a separate acquisition strategy around delivery?",
+    "as part of all this, we have to lean into delivery in a very major way."
+   ],
+   "answer": "Yes. If they offer delivery, we rank it. It does not need a separate plan to be covered: it goes in with the rest of what they offer."
+  },
+  {
+   "id": "Q12",
+   "theme": "Attribution: new against returning customers, and numbers that do not match our analytics",
+   "asked_like": [
+    "Are you distinguishing additional customers generated by your work from customers who have already found [the store], or who are just pulling us up again second time?",
+    "I did just want to point out a few things like aren't necessarily lining up with our Google Analytics."
+   ],
+   "answer": "Splitting new from returning is near impossible from Google alone, so ask every new customer where they found you and log it. We watch direction requests. If their analytics do not match our numbers, do not leave it hanging: come back to them with an answer."
+  },
+  {
+   "id": "Q13",
+   "theme": "Should we wait to start (role-play only, not said to a prospect: a colleague playing a buyer who is moving premises)",
+   "asked_like": [
+    "We are moving next door. How does this affect, you know, I mean, I feel like we should wait to start with you."
+   ],
+   "answer": "Role-play only. James's line there: a move is when online profiles get broken, so start before it. Not tested on a real prospect, and 'Nothing will go wrong if you have me at your side' is not for reps."
+  },
+  {
+   "id": "Q14",
+   "theme": "I need to talk to the other owners, or send me the right report first",
+   "asked_like": [
+    "maybe if we try to set up a call with all of us for Tuesday.",
+    "we'll review with them tomorrow in our ownership meeting.",
+    "So if you want to put together that report for our specific location."
+   ],
+   "answer": "Offer one call with everyone who decides and give two or three times. Say the day and date aloud. If they asked for a report, say when it will arrive."
+  },
+  {
+   "id": "Q15",
+   "theme": "We already have a provider or our own people",
+   "asked_like": [
+    "if we feel collectively that you guys would do a better job, I don't see why we wouldn't go with you versus.",
+    "We're on the core plan.",
+    "but I definitely wanted to hear more about you guys' findings and strategies, or what have you, and this be something that may be a fit with us."
+   ],
+   "answer": "Turn it back to the screen. If that is being handled, why do the rankings look like this? Then point at the specific thing that is wrong on their own map or their own speed score, so the question lands on their numbers and not on a person. Do not name their current agency and do not criticise it. Leave the audit with them as free advice they can use whoever they keep."
+  }
+ ],
+ "tie_down_rule": "Only a full question the prospect answers out loud counts as an answered tie-down. A \"right?\" tagged on the end of a statement, with no wait for an answer, does not. Four are expected on a call: at the frame, after the weak number, after the website, and a reaction check after the price.",
+ "tie_downs": [
+  {
+   "pattern": "Frame agreement: 'Does that sound fair?' or 'Sound good?'. A full question, asked once, then a wait for the answer. This one usually gets a reply.",
+   "when": "At the end of the frame, just before or as the screen is shared. 'Fair' is the usual wording; 'Sound good?' or 'okay?' does the same job."
+  },
+  {
+   "pattern": "Understanding check: 'Does that make sense?' after explaining how a scan works or what a number means. Replied to in 5 of the 6 uses listed.",
+   "when": "After the first map explanation, after the Trends numbers, and after the missed-customers number."
+  },
+  {
+   "pattern": "Agreement on a claim about their own business: 'Would you agree with that?', 'Does that resonate?', 'Does that track?'. Every use listed got a yes.",
+   "when": "Right after the rep states an inference about them: the share of customers from Google, the cause of their problem, the look of their site."
+  },
+  {
+   "pattern": "Fact confirmation as a leading question: states what the rep believes about their business and asks them to confirm it. These get replies.",
+   "when": "When the rep needs a fact guessed from prep: their platform, their market, their time zone."
+  },
+  {
+   "pattern": "Pointing check: 'You see this?' while pointing at something on screen.",
+   "when": "On a map or chart, to make sure the prospect is looking at the same spot."
+  },
+  {
+   "pattern": "Tag 'right?' on the end of a statement, with no wait for an answer. This is the most common form and the weakest one: it does not count as an answered tie-down, and the full questions above are what actually get a spoken reply.",
+   "when": "Throughout the numbers, website and proof sections, on every call."
+  },
+  {
+   "pattern": "Reaction prompt: a question that asks for a feeling about what is on screen, not a fact.",
+   "when": "When the rep shows something striking: a competitor's reach on the map, a client's map."
+  },
+  {
+   "pattern": "Commitment or permission tie-down near the end: gets a yes to the certainty just stated, to the next contact, or to an offer just made.",
+   "when": "After price or after the next step is set."
+  }
+ ],
+ "temperature_checks": [
+  {
+   "pattern": "Open invitation for questions once the packages have been shown. It often draws no questions at all; sometimes one, such as a question about a local case study.",
+   "when": "After the packages slide."
+  },
+  {
+   "pattern": "Asks permission to move from the audit to the pitch. Reply: 'Yes, please.'",
+   "when": "At the end of the audit, before the differences slide."
+  },
+  {
+   "pattern": "Checks how familiar the prospect is with the scans before explaining them.",
+   "when": "First screen of the audit."
+  },
+  {
+   "pattern": "Asks who decides and what the team is like. The answer is often more layered than expected, for example owners sitting above the general managers, and it changes who the follow-up goes to.",
+   "when": "After the questions, at the close."
+  },
+  {
+   "pattern": "Calls on a named person who looks ready to speak.",
+   "when": "Mid-deck and near the end, on a call with several people on the prospect side."
+  },
+  {
+   "pattern": "Reads back the mood of the previous meeting and waits for the room to confirm it. Reply: 'She said that. She said that. For sure.'",
+   "when": "Start of a second meeting with new people present."
+  },
+  {
+   "pattern": "When a prospect doubts an example, asks what they want to see.",
+   "when": "During technical questions."
+  },
+  {
+   "pattern": "After a yes, asks to put the next session on the calendar. On one call the reply was any time today or tomorrow.",
+   "when": "After terms are agreed."
+  },
+  {
+   "pattern": "What is missing: no check at all on the prospect's reaction to the price, and on some calls no temperature check of any kind. The lines below are what got said instead, on the calls where the talk carried straight on after the packages.",
+   "when": "Straight after the packages slide."
+  }
+ ],
+ "price_moment": {
+  "pattern": "The main package price is rarely read at the slide; almost always the slide carries it. Marketing Pro is pointed to as where almost everyone is. No question is asked about the price at all. On about half the calls the rep talks straight on to another topic; on the rest the prospect speaks next. Real price cuts are rare. Where one happened the prospect had already called it expensive and named their own daily sales figure, the main package price was spoken only there, while discounting, and a promise never to raise it came with it. That last part is not a move to copy.",
+  "steps": [
+   "Before the packages, usually gives something away: the action plan is theirs 'whether you work with me or not'.",
+   "Opens the slide by counting the packages, with no figure: 'We have three packages here', or 'These are our two packages'.",
+   "Describes each package by who it is for and steers to Marketing Pro as where almost all clients are.",
+   "Attaches the written guarantee or a return claim to Marketing Pro. The 20%, 40%, 70% benchmarks and the '4 to 6x within 90 days' claim are each said on some calls only, not every one.",
+   "On most calls does not read the Plus, Pro or Enterprise prices at the slide; the slide carries them. Says the web only price out loud on about half the calls. On some calls a higher tier that was not on the slide got spoken as well.",
+   "Where the price does get read at the slide, it is read as printed: the main package price for the first location and the lower rate for each additional one. On that call the prospect had said 'three-location type of deal' five minutes earlier, and what followed was an offer of a group call and 'a deal that makes everybody happy'.",
+   "What came next. Talked on: the concept site, the web only price and the New York proof, the multi-brand call. Or the prospect spoke next: 'it's expensive', an answer to 'Any questions', a lock-in question with no price spoken at all.",
+   "Where the prospect hesitated on money, the price was cut with no price question asked: one rate for the first three months, then a lower monthly rate for the six after that. After the yes the ongoing rate was dropped again, with a promise never to raise it. Read any figure off the current price card.",
+   "When a prospect asked about more locations, answered with deals and bundles in general terms and no figure.",
+   "Most of the terms statements logged here are not about price. A small minority are price cuts or price promises, and every one of those was volunteered rather than asked for. Of the rest, about half were volunteered and about half answered or followed something the prospect had said. On some calls there were none at all."
+  ]
+ }
+}

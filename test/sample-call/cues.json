@@ -1,0 +1,24 @@
+{
+ "component": "page-call-detail",
+ "_note": "A made up call, used only by tools/selftest.mjs. It is in the same shape as a real recording's timing data so the self test runs the same code a real audit does. Nobody in it is real.",
+ "props": {
+  "call": { "title": "Sample Dispensary demo (made up for the self test)", "duration_minutes": 6 },
+  "transcriptCues": [[
+   { "speaker_name": "Rep", "start_time": 5, "end_time": 15, "text": "Thanks for making the time today. I will share my screen in a moment, but first, tell me a little about the store." },
+   { "speaker_name": "Store owner", "start_time": 16, "end_time": 30, "text": "Sure. We have one location, we opened about two years ago, and most of our new customers find us on Google." },
+   { "speaker_name": "Rep", "start_time": 31, "end_time": 45, "text": "That helps. How many new customers would you say walk in on a normal day?" },
+   { "speaker_name": "Store owner", "start_time": 46, "end_time": 55, "text": "Maybe fifteen new faces a day, more on weekends." },
+   { "speaker_name": "Rep", "start_time": 56, "end_time": 80, "text": "Here is what we will cover. I will show you where you rank today, where the gap is, and what it would take to close it. Stop me anytime. Does that sound fair?" },
+   { "speaker_name": "Store owner", "start_time": 81, "end_time": 84, "text": "Sounds good." },
+   { "speaker_name": "Rep", "start_time": 85, "end_time": 125, "text": "Good news first. You rank in the top three for dispensary near me across most of your map." },
+   { "speaker_name": "Rep", "start_time": 126, "end_time": 160, "text": "The gap is weed near me. You are not in the top three for it anywhere on your map, and that phrase gets searched more than any other in your city." },
+   { "speaker_name": "Store owner", "start_time": 161, "end_time": 175, "text": "I did not know that. Is that something you can fix?" },
+   { "speaker_name": "Rep", "start_time": 176, "end_time": 210, "text": "Yes. That is the work we do, and the rankings are guaranteed at three, six and twelve months." },
+   { "speaker_name": "Store owner", "start_time": 211, "end_time": 230, "text": "What would it cost us?" },
+   { "speaker_name": "Rep", "start_time": 231, "end_time": 270, "text": "Let me put the packages up so you can see them side by side." },
+   { "speaker_name": "Store owner", "start_time": 271, "end_time": 300, "text": "Okay. I need to talk it over with my co-owner before we decide anything." },
+   { "speaker_name": "Rep", "start_time": 301, "end_time": 340, "text": "Of course. Can we put fifteen minutes on the calendar for Thursday so you can both see it?" },
+   { "speaker_name": "Store owner", "start_time": 341, "end_time": 350, "text": "Thursday works." }
+  ]]
+ }
+}

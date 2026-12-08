@@ -1,0 +1,18 @@
+{
+  "name": "call-audit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Audit one of your own recorded demo calls against the Dispenza demo standard.",
+  "scripts": {
+    "check": "node tools/doctor.mjs",
+    "test": "node tools/selftest.mjs"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "playwright": "1.65.2",
+    "sharp": "0.35.6"
+  }
+}

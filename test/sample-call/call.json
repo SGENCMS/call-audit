@@ -1,0 +1,13 @@
+{
+ "slug": "sample-call",
+ "title": "Sample Dispensary demo (made up for the self test)",
+ "video_seconds": 360,
+ "transcript_first_second": 5,
+ "transcript_last_second": 350,
+ "clock_gap_seconds": -10,
+ "clock": "agree",
+ "video_starts_at_transcript_second": 0,
+ "paragraphs": 15,
+ "frames": 0,
+ "frame_times": []
+}

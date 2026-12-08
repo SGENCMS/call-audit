@@ -1,0 +1,6 @@
+node_modules/
+calls/
+.DS_Store
+Thumbs.db
+*.log
+package-lock.json
