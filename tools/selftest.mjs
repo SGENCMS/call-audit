@@ -81,6 +81,13 @@ try {
   if (lines !== 28) throw new Error('it has ' + lines + ' scorecard lines, not 28');
   ok('the standard', S.stages.length + ' stages, ' + lines + ' scorecard lines, '
     + (S.question_bank || []).length + ' prospect questions with answers');
+  // The page names each line the way it reads to the rep: an instruction to "you", never "the rep".
+  const unnamed = S.scorecard.filter((c) => typeof c.for_you !== 'string' || !c.for_you.trim()).map((c) => c.id);
+  const auditorWords = S.scorecard.filter((c) => /\bthe (rep|prospect)\b|[\u2013\u2014]| - |--/i.test(c.for_you || '')).map((c) => c.id);
+  if (unnamed.length || auditorWords.length) {
+    fail('the line names for the rep', (unnamed.length ? unnamed.join(', ') + ' have no for_you. ' : '')
+      + (auditorWords.length ? auditorWords.join(', ') + ' say the rep or the prospect, or carry a dash. ' : '') + 'Install the skill again, see README.md.');
+  } else ok('the line names for the rep', 'all 28 lines written to you');
 } catch (e) {
   fail('the standard', 'standard/standard.rep.json is missing or damaged (' + firstLine(e.message)
     + '). Run git pull in this folder, or install the skill again.');
@@ -110,8 +117,11 @@ if (!S) stopNow();
 
 // ------------------------------------------------------------------ 5. a whole audit on the made up call
 // The same tools, in the same order, that a real audit runs, on a call folder shaped exactly like
-// one that prep writes, with three stills and a made up recording link. It lands in calls/_selftest,
-// which the rep can open to see a sample page.
+// one that prep writes, with its stills and a made up recording link. It lands in calls/_selftest,
+// which the rep can open to see a sample page. The sample is written in blocks, the way a page is
+// written now: moments with who said them, something seen on camera, a strip of frames, a table, a fold,
+// a phrase said twice and told apart by near, and questions with what was said back. A page written
+// before blocks (test/sample-page-old-form.json) still has to pass and build, so it runs as well.
 const SAMPLE_CALL = path.join(SKILL, 'test', 'sample-call');
 const CALL = path.join(SKILL, 'calls', '_selftest');
 const AUD = path.join(CALL, 'audit');
@@ -126,18 +136,70 @@ const TRIM = path.join(CALL, '_variants', 'trimmed-start');
 const EDITED = path.join(CALL, '_variants', 'edited');
 const UNKNOWN = path.join(CALL, '_variants', 'unknown-length');
 const DAMAGED = path.join(CALL, '_variants', 'empty-still');
+// And the page in the older simple form, which has to keep passing and building as it always did.
+const OLDFORM = path.join(CALL, '_variants', 'old-form');
+const ESCAPE = path.join(CALL, '_variants', 'markup');
+// A strip cut wide and low, with frames far apart; and a call whose page.json and cues.json are damaged.
+const WIDE = path.join(CALL, '_variants', 'wide-strip');
+const DAMAGED_JSON = path.join(CALL, '_variants', 'damaged-json');
 const copyStills = (to) => {
   fs.mkdirSync(path.join(to, 'stills'), { recursive: true });
   for (const f of fs.readdirSync(path.join(SAMPLE_CALL, 'stills'))) {
     fs.copyFileSync(path.join(SAMPLE_CALL, 'stills', f), path.join(to, 'stills', f));
   }
 };
-let SAMPLE = null; let SHARE = '';
+// The first quote on a page, wherever the page puts it: an item's first moment, or its evidence.
+const firstQuote = (P) => {
+  let found = null;
+  const walk = (v) => {
+    if (found) return;
+    if (Array.isArray(v)) { v.forEach(walk); return; }
+    if (v && typeof v === 'object') { if (typeof v.quote === 'string') { found = v; return; } Object.values(v).forEach(walk); }
+  };
+  walk(P.went_well);
+  return found || {};
+};
+// What a page shows on the video clock: each still, each frame of a strip, each moment seen and each
+// start in a time table. Each one is a time on the page, and each still and frame is a picture inside it.
+const picturesOf = (P) => {
+  let singles = 0; let frames = 0; let seen = 0; let starts = 0;
+  const walk = (v, key) => {
+    if (Array.isArray(v)) { v.forEach((x) => walk(x, key)); return; }
+    if (!v || typeof v !== 'object') return;
+    if (key === 'fig' || key === 'still') { if (Array.isArray(v.strip)) frames += v.strip.length; else singles++; return; }
+    if (key === 'timetable') { starts += (v.rows || []).length; return; }
+    if (Number.isInteger(v.see)) seen++;
+    for (const [k, x] of Object.entries(v)) walk(x, k);
+  };
+  walk(P, '');
+  return { times: singles + frames + seen + starts, imgs: singles + frames };
+};
+// The same page with no time table, which needs the recording's length.
+const withoutTimetables = (page) => {
+  const P = structuredClone(page);
+  const clean = (bs) => (bs || []).filter((b) => !b.timetable).map((b) => (b.fold ? { fold: { ...b.fold, blocks: clean(b.fold.blocks) } } : b));
+  for (const k of ['went_well', 'to_change']) for (const it of P[k] || []) if (it.blocks) it.blocks = clean(it.blocks);
+  return P;
+};
+// The same page with nothing that needs a recording: no stills, no strips, nothing seen, no time table.
+const withoutPictures = (page) => {
+  const P = withoutTimetables(page);
+  for (const k of ['went_well', 'to_change', 'questions']) for (const it of P[k] || []) delete it.still;
+  const clean = (bs) => (bs || []).filter((b) => !b.fig).map((b) => {
+    if (b.ev) return { ev: b.ev.filter((m) => !('see' in m)) };
+    if (b.fold) return { fold: { ...b.fold, blocks: clean(b.fold.blocks) } };
+    return b;
+  }).filter((b) => !(b.ev && !b.ev.length));
+  for (const k of ['went_well', 'to_change']) for (const it of P[k] || []) if (it.blocks) it.blocks = clean(it.blocks);
+  return P;
+};
+let SAMPLE = null; let OLD = null; let SHARE = '';
 try {
   for (const d of [AUD, path.join(NOLINK, 'audit'), path.join(TEXTONLY, 'audit')]) fs.mkdirSync(d, { recursive: true });
   for (const f of ['cues.json', 'call.json', 'transcript.txt']) fs.copyFileSync(path.join(SAMPLE_CALL, f), path.join(CALL, f));
   copyStills(CALL);
   SAMPLE = readJson(path.join(SKILL, 'test', 'sample-page.json'));
+  OLD = readJson(path.join(SKILL, 'test', 'sample-page-old-form.json'));
   const C = readJson(path.join(SAMPLE_CALL, 'call.json'));
   SHARE = C.share || '';
   if (!/^https:\/\/\S*selftest/.test(SHARE)) throw new Error('test/sample-call/call.json has lost its made up recording link');
@@ -150,6 +212,10 @@ try {
     [EDITED, { clock: 'edited' }],
     [UNKNOWN, { clock: 'unknown', video_seconds: 0 }],
     [DAMAGED, {}],
+    [OLDFORM, {}],
+    [ESCAPE, {}],
+    [WIDE, {}],
+    [DAMAGED_JSON, {}],
   ]) {
     fs.mkdirSync(path.join(dir, 'audit'), { recursive: true });
     for (const f of ['cues.json', 'transcript.txt']) fs.copyFileSync(path.join(SAMPLE_CALL, f), path.join(dir, f));
@@ -222,13 +288,26 @@ let gated = false;
 try {
   const out = tool('gate.mjs', [CALL, PAGE]);
   const P = readJson(PAGE);
-  const q = P.went_well?.[0]?.evidence || {};
+  const q = firstQuote(P);
   if (!out.includes('GATE PASSED')) fail('the gate, on a good page', 'it did not pass: ' + firstLine(out));
   else if (q.at !== '1:25' || q.t_video !== 85) {
     fail('the gate, on a good page', 'it passed but timed the first quote at ' + q.at + ', video second ' + q.t_video + ', expected 1:25 and 85');
   } else if (!fs.existsSync(path.join(AUD, 'gate-pass.json'))) {
     fail('the gate, on a good page', 'it passed but left no receipt (audit/gate-pass.json), so the page cannot be built. Install the skill again, see README.md.');
   } else { gated = true; ok('the gate, on a good page', 'passed, and timed every quote from the recording'); }
+  // Every quote is timed wherever it sits: a moment, a moment inside a fold, what they asked and what was
+  // said back. A phrase said twice is timed from the time its near points at.
+  if (gated) {
+    const said = (it) => it.blocks.flatMap((b) => (b.ev ? b.ev : b.fold ? b.fold.blocks.flatMap((x) => x.ev || []) : []));
+    const first = said(P.went_well[1]).find((m) => m.near === 77) || {};
+    const later = said(P.to_change[1]).find((m) => m.near === 333) || {};
+    const folded = said(P.to_change[2]).find((m) => /guaranteed/.test(m.quote || '')) || {};
+    const { ask = {}, said: back = {} } = P.questions[0] || {};
+    const got = [first.t_video, later.t_video, folded.t_video, ask.t_video, back.t_video];
+    if (JSON.stringify(got) !== JSON.stringify([77, 332, 191, 167, 176])) {
+      fail('the gate, on moments and questions', 'it timed them at video seconds ' + got.join(', ') + ', expected 77, 332, 191, 167 and 176');
+    } else ok('the gate, on moments and questions', 'timed every moment, folded or not, and both sides of a question; near told a phrase said twice apart');
+  }
 } catch (e) {
   fail('the gate, on a good page', 'it failed a page it should pass: ' + firstLine(e.stdout || e.stderr || e.message));
 }
@@ -256,8 +335,8 @@ if (gated && sharp) {
 }
 
 // The gate is what stops an audit from putting words in a rep's mouth, so it has to be seen saying no.
-// The last few prove the new parts of a page (the stills, the three to start with, the next meeting)
-// go through the same wording checks as the rest.
+// These run on the page in the older simple form, as they always have. The last few prove the parts
+// added to it (the stills, the three to start with, the next meeting) go through the same wording checks.
 const controls = [
   ['a quote nobody said', (p) => { p.went_well[0].evidence.quote = 'You rank number one everywhere on your map.'; },
     'not in the transcript word for word'],
@@ -296,8 +375,125 @@ const controls = [
   ['three stills of one moment', (p) => { p.to_change[0].still.video_second = 85; p.questions[0].still.video_second = 85; },
     'of 3 different moments'],
 ];
-for (const [label, spoil, expect] of controls) {
-  const bad = structuredClone(SAMPLE);
+// The same for a page written in blocks: a moment nobody said, a who that was not on the call, a phrase
+// said twice with no near or a near too far off, a strip out of order or missing a frame, an item without
+// what it cost or what to say next, a block shaped wrong, and the wording checks reaching a table cell, a
+// note and a heading.
+const ww = (p, i) => p.went_well[i].blocks;
+const tc = (p, i) => p.to_change[i].blocks;
+const evOf = (bs) => bs.find((b) => b.ev).ev;
+const blockOf = (bs, k) => bs.find((b) => k in b);
+const stripOf = (p) => ww(p, 0).find((b) => b.fig && b.fig.strip).fig;
+const blockControls = [
+  ['a moment quote not in the transcript', (p) => { evOf(ww(p, 0))[0].quote = 'You rank number one everywhere on your map.'; },
+    'not in the transcript word for word'],
+  ['a who not in people', (p) => { evOf(ww(p, 0))[2].who = 'Sam'; },
+    'must be "you" (the rep) or one of the names in people (Dana), it is "Sam"'],
+  ['a question asked by you', (p) => { p.questions[0].ask.who = 'you'; },
+    'questions[0].ask.who: who said it must be one of the names in people'],
+  ['a page with no people', (p) => { delete p.people; },
+    'so it needs people'],
+  ['a repeated quote without near', (p) => { delete evOf(tc(p, 1))[1].near; },
+    'these words were said 2 times, at transcript seconds 77 (1:17), 332 (5:32)'],
+  ['a near too far away', (p) => { evOf(tc(p, 1))[1].near = 200; },
+    'none of the 2 times these words were said is within 60 seconds'],
+  ['a near that is not a whole number', (p) => { evOf(tc(p, 1))[1].near = '5:32'; },
+    'near: must be a whole second on the TRANSCRIPT clock'],
+  ['a moment seen past the end', (p) => { evOf(ww(p, 0))[3].see = 400; },
+    '.see: must be a whole second on the VIDEO clock'],
+  ['a strip out of order', (p) => { stripOf(p).strip = [163, 162, 161]; },
+    'each later than the one before'],
+  ['a strip file missing', (p) => { stripOf(p).strip = [161, 162, 163, 164]; },
+    'there is no still file stills/f00164.jpg. Grab it with: node tools/stills.mjs _selftest 164'],
+  ['a to_change item without why', (p) => { p.to_change[0].blocks = tc(p, 0).filter((b) => !b.why); },
+    'it has 0 why and 1 next'],
+  ['a to_change item without next', (p) => { p.to_change[1].blocks = tc(p, 1).filter((b) => !b.next); },
+    'it has 1 why and 0 next'],
+  ['a why inside a fold', (p) => { const w = blockOf(tc(p, 2), 'why'); p.to_change[2].blocks = tc(p, 2).filter((b) => b !== w); blockOf(tc(p, 2), 'fold').fold.blocks.push(w); },
+    'belongs in the item itself, not inside a fold'],
+  ['a block with two keys', (p) => { ww(p, 1)[0] = { p: 'You set the agenda.', why: 'It earned a yes.' }; },
+    'a block has exactly one key'],
+  ['a nested fold', (p) => { blockOf(tc(p, 2), 'fold').fold.blocks.push({ fold: { label: 'More', blocks: [{ p: 'More proof.' }] } }); },
+    'a fold cannot hold another fold'],
+  ['a table row the wrong length', (p) => { blockOf(tc(p, 0), 'table').table.rows[1].pop(); },
+    'every row is a list of 3 cells'],
+  ['a dash in a table cell', (p) => { blockOf(tc(p, 0), 'table').table.rows[0][2] = 'Nothing — not once'; },
+    'an em or en dash'],
+  ['a clock time in a note', (p) => { evOf(ww(p, 0))[1].note = 'Said at 2:06, right after the map.'; },
+    'a clock time typed into prose'],
+  ['an item mixing old fields and blocks', (p) => { p.went_well[1].why = 'An older field next to blocks.'; },
+    'an item uses blocks or the older fields, never both'],
+  ['a picture with no alt text', (p) => { delete blockOf(ww(p, 0), 'fig').fig.alt; },
+    '.alt: say in words what the picture shows'],
+  ['a question never answered, marked good', (p) => { p.questions[2].mark = 'good'; },
+    'a question you never answered is a miss'],
+  ['a question with an unknown mark', (p) => { p.questions[1].mark = 'fine'; },
+    'mark: must be "good", "part" or "miss"'],
+  ['the banned wording in a heading', (p) => { p.headings = { to_change: 'What the whole team should change' }; },
+    'wording that speaks for the whole team'],
+  ['too few stills, in blocks', (p) => { for (const it of [...p.went_well, ...p.to_change]) it.blocks = it.blocks.filter((b) => !b.fig); },
+    'needs at least 3 stills'],
+  ['an empty line after the three', (p) => { p.start_with_after = ' '; }, 'start_with_after must be one line of words'],
+  ['a checklist of thirteen lines', (p) => { p.checklist = Array.from({ length: 13 }, (_, i) => 'Step ' + (i + 1) + '.'); }, 'checklist holds at most 12 items, it holds 13'],
+  ['an ask_james of eleven lines', (p) => { p.ask_james = Array.from({ length: 11 }, (_, i) => 'Point ' + (i + 1) + '.'); }, 'ask_james holds at most 10 items, it holds 11'],
+  ['an empty checklist line', (p) => { p.checklist = ['Say the price.', '']; }, 'checklist must be a list of plain lines, with no empty one'],
+  ['a heading for a section the page lacks', (p) => { p.headings = { intro: 'Hello' }; }, 'headings.intro: not a section the page has'],
+  ['an empty heading', (p) => { p.headings = { scores: ' ' }; }, 'headings.scores: must be words'],
+  ['you among the people', (p) => { p.people = ['Dana', 'you']; }, 'people must list the first names on the prospect side'],
+  ['a name twice in people', (p) => { p.people = ['Dana', 'dana']; }, 'people names somebody twice'],
+  ['a moment key the page does not draw', (p) => { evOf(ww(p, 0))[0].mood = 'warm'; }, 'mood is not part of a quote moment'],
+  ['a moment both said and seen', (p) => { evOf(ww(p, 0))[3].quote = 'Sounds good.'; }, 'not both'],
+  ['an empty note on a quote', (p) => { evOf(ww(p, 0))[0].note = ' '; }, '.note: must be words, or left out'],
+  ['a seen moment with another label', (p) => { evOf(ww(p, 0))[3].label = 'On video'; }, '.label: must be "On camera" or "On screen"'],
+  ['a seen moment with no note', (p) => { delete evOf(ww(p, 0))[3].note; }, '.note: say what can be seen at that second'],
+  ['a fig that is a still and a strip', (p) => { stripOf(p).video_second = 161; }, 'or a strip of them (strip), not both'],
+  ['a fig key the page does not draw', (p) => { blockOf(ww(p, 0), 'fig').fig.title = 'The map'; }, 'title is not part of a still'],
+  ['a table key the page does not draw', (p) => { blockOf(tc(p, 0), 'table').table.footer = 'Every figure.'; }, 'footer is not part of a table'],
+  ['a table with no head', (p) => { delete blockOf(tc(p, 0), 'table').table.head; }, '.head: must be a list of column headings'],
+  ['a table with no rows', (p) => { blockOf(tc(p, 0), 'table').table.rows = []; }, '.rows: must list at least one row'],
+  ['an item with no blocks', (p) => { p.went_well[2].blocks = []; }, 'blocks: must be a list of at least one block'],
+  ['an empty paragraph', (p) => { ww(p, 1)[0].p = ' '; }, '.p: must be words'],
+  ['a next of six lines', (p) => { tc(p, 1).find((b) => b.next).next = ['One.', 'Two.', 'Three.', 'Four.', 'Five.', 'Six.']; }, '.next: must list 1 to 5 lines'],
+  ['a fold with no label', (p) => { delete blockOf(tc(p, 2), 'fold').fold.label; }, 'a fold is { "label": "what is inside"'],
+  ['an item key the page does not draw', (p) => { p.went_well[2].mood = 'warm'; }, 'mood is not part of an item'],
+  ['an item with no headline', (p) => { delete p.went_well[2].headline; }, '.headline: every item needs a short headline'],
+  ['an item with no quoted moment', (p) => { p.went_well[2].blocks = ww(p, 2).filter((b) => !b.ev); }, 'an item needs an ev block holding at least one quote'],
+  ['a went_well item with two whys', (p) => { ww(p, 0).push({ why: 'It kept her listening.' }); }, 'an item holds at most one why and one next'],
+  ['a question with old and new fields', (p) => { p.questions[0].how_it_went = 'Well.'; }, 'a question uses ask, said and mark or the older fields'],
+  ['a question key the page does not draw', (p) => { p.questions[0].mood = 'calm'; }, 'mood is not part of a question'],
+  ['an ask with no quote', (p) => { delete p.questions[0].ask.quote; }, '.ask: must be {'],
+  ['what was said back, said by Dana', (p) => { p.questions[0].said.who = 'Dana'; }, 'what was said back is always yours'],
+  ['a question with no note', (p) => { delete p.questions[0].note; }, '.note: say how it went'],
+  ['an empty say_next_time', (p) => { p.questions[1].say_next_time = ' '; }, '.say_next_time: must be words'],
+  ['a question with no said', (p) => { delete p.questions[0].said; }, '.said: give your exact words back'],
+  ['a fig outside an item', (p) => { p.next_meeting.fig = { video_second: 85, caption: 'The map.', alt: 'The map.' }; }, 'a fig can only be a block of a went_well or to_change item'],
+  ['a strip of one frame', (p) => { stripOf(p).strip = [161]; }, 'must list 2 to 12 whole seconds'],
+  ['a strip of thirteen frames', (p) => { stripOf(p).strip = Array.from({ length: 13 }, (_, i) => 150 + i); }, 'must list 2 to 12 whole seconds'],
+  ['a strip past the last still second', (p) => { stripOf(p).strip = [161, 359]; }, 'the last second a still can be taken at'],
+  ['a dash in alt text', (p) => { blockOf(ww(p, 0), 'fig').fig.alt += ' \u2014 then'; }, 'an em or en dash'],
+  ['a clock time in a fold label', (p) => { blockOf(tc(p, 2), 'fold').fold.label += ' at 3:10'; }, 'a clock time typed into prose'],
+  // Words said twice about as far either side of near: the gate asks which, instead of taking the earlier.
+  ['a near halfway between two times', (p) => { const m = evOf(tc(p, 1))[2]; m.quote = 'Thursday'; m.near = 331; }, 'these words were said about as close to it'],
+  ['an item whose moments all sit in a fold', (p) => { const it = p.to_change[2]; const e = blockOf(it.blocks, 'ev'); it.blocks = it.blocks.filter((b) => b !== e); blockOf(it.blocks, 'fold').fold.blocks.push(e); },
+    'an ev block outside its folds'],
+  ['a line from a move the standard lacks', (p) => { blockOf(tc(p, 2), 'say').say[0].move = 'M99'; }, '.move: must be the id of a move in the standard'],
+  ['a line from a move marked NOT A TARGET', (p) => { blockOf(tc(p, 2), 'say').say[0].move = 'M70'; }, 'is marked NOT A TARGET'],
+  ['a line from the standard with no label', (p) => { delete blockOf(tc(p, 2), 'say').say[1].label; }, '.label: say in a few words what the line is for'],
+  ['six lines from the standard', (p) => { blockOf(tc(p, 2), 'say').say = Array.from({ length: 6 }, () => ({ move: 'M72', label: 'A plain answer first' })); },
+    'must list 1 to 5 lines from the standard'],
+  ['a move id written as a label', (p) => { blockOf(tc(p, 2), 'say').say[0].label = 'As in M72'; }, 'a scorecard or move id'],
+  ['a time table out of order', (p) => { blockOf(tc(p, 0), 'timetable').timetable.rows[2][0] = 40; }, 'later than the row before'],
+  ['a time table past the end', (p) => { blockOf(tc(p, 0), 'timetable').timetable.rows.push([400, 'After the end.']); }, 'its start must be a whole second on the VIDEO clock'],
+  ['a time table ending before its last part', (p) => { blockOf(tc(p, 0), 'timetable').timetable.end = 100; }, '.end: must be a whole second on the VIDEO clock after the last start'],
+  ['a clock time in a time table', (p) => { blockOf(tc(p, 0), 'timetable').timetable.rows[0][1] = 'Hello, at 0:05.'; }, 'a clock time typed into prose'],
+  ['a scored line with nothing to act on', (p) => { delete p.scores.S07.next; }, 'S07.next: every line you scored carries one line to act on'],
+  ['an intro for a section the page lacks', (p) => { p.intros = { lead: 'Hello.' }; }, 'intros.lead: not a section the page has'],
+  ['an empty intro', (p) => { p.intros = { questions: ' ' }; }, 'intros.questions: must be words'],
+  // A money or percent sign is a word: a quote cannot add one that was never said.
+  ['a money sign nobody said', (p) => { evOf(ww(p, 2))[2].quote = 'Maybe $fifteen new faces a day'; }, 'not in the transcript word for word'],
+];
+for (const [label, spoil, expect, base] of [...controls.map((c) => [...c, OLD]), ...blockControls.map((c) => [...c, SAMPLE])]) {
+  const bad = structuredClone(base);
   spoil(bad);
   const f = path.join(AUD, 'control.json');
   writeJson(f, bad);
@@ -311,6 +507,49 @@ for (const [label, spoil, expect] of controls) {
   if (out === null) fail('the gate, on a missing call', 'it passed a page with no call to check it against. Install the skill again, see README.md.');
   else if (!out.includes('no call folder')) fail('the gate, on a missing call', 'it failed, but not for that reason: ' + firstLine(out));
   else ok('the gate, on a missing call', 'refused it, as it should');
+}
+{
+  const label = 'the gate, on a moment seen with no recording';
+  const P = withoutPictures(SAMPLE);
+  evOf(ww(P, 0)).push({ see: 10, label: 'On screen', note: 'The map.' });
+  const f = path.join(TEXTONLY, 'audit', 'control.json');
+  writeJson(f, P);
+  const out = toolFails('gate.mjs', [TEXTONLY, f]);
+  if (out === null) fail(label, 'it let the page through. Install the skill again, see README.md.');
+  else if (!out.includes('so nothing on it can be seen')) fail(label, 'it failed, but not for that reason: ' + firstLine(out.split('\n').filter((l) => l.startsWith('FAIL')).join('\n') || out));
+  else ok(label, 'refused it, as it should');
+}
+// A time table works its lengths out from the recording's length, so a call whose length is unknown has none.
+{
+  const label = 'the gate, on a time table with no length';
+  const f = path.join(UNKNOWN, 'audit', 'control.json');
+  writeJson(f, SAMPLE);
+  const out = toolFails('gate.mjs', [UNKNOWN, f]);
+  if (out === null) fail(label, 'it let the page through. Install the skill again, see README.md.');
+  else if (!out.includes('a timetable needs the recording\'s length')) fail(label, 'it failed, but not for that reason: ' + firstLine(out.split('\n').filter((l) => l.startsWith('FAIL')).join('\n') || out));
+  else ok(label, 'refused it, as it should');
+}
+// A damaged page.json or cues.json is reported by where it stopped. Left to itself, Node prints the text a
+// bad JSON file stopped on, and here that text holds the made up recording link.
+{
+  const bare = SHARE.replace(/^https?:\/\//, '');
+  const token = SHARE.split('/').pop();
+  const leaked = (out) => out.includes(bare) || (token.length >= 8 && out.includes(token));
+  const f = path.join(DAMAGED_JSON, 'audit', 'page.json');
+  fs.writeFileSync(f, '{\n "title": "Sample",\n "meta": "' + SHARE + '" oops\n}\n');
+  const a = toolFails('gate.mjs', [DAMAGED_JSON, f]);
+  const cuesFile = path.join(DAMAGED_JSON, 'cues.json');
+  const goodCues = fs.readFileSync(cuesFile, 'utf8');
+  fs.writeFileSync(cuesFile, '{"component": "' + SHARE + '", oops');
+  writeJson(f, SAMPLE);
+  const b = toolFails('gate.mjs', [DAMAGED_JSON, f]);
+  fs.writeFileSync(cuesFile, goodCues);
+  for (const [label, out, want] of [['the gate, on a damaged page.json', a, 'page.json is damaged'], ['the gate, on a damaged cues.json', b, 'is damaged']]) {
+    if (out === null) fail(label, 'it let the page through. Install the skill again, see README.md.');
+    else if (leaked(out)) fail(label, 'it printed the recording link. Install the skill again, see README.md.');
+    else if (!out.includes(want) || !out.includes('cannot be read')) fail(label, 'it failed, but not for that reason: ' + firstLine(out));
+    else ok(label, 'refused it, and said only where it stopped');
+  }
 }
 
 // How many quotes on a gated page carry a time, so the links on the built page can be counted against it.
@@ -333,16 +572,62 @@ if (gated) {
   try {
     tool('build-page.mjs', [CALL]);
     const html = fs.existsSync(HTML) ? fs.readFileSync(HTML, 'utf8') : '';
-    const want = timedOf(readJson(PAGE)) + 3;
+    const P = readJson(PAGE);
+    const pics = picturesOf(P);
+    const want = timedOf(P) + pics.times;
     const links = count(html, '<a class="t" href="' + SHARE + '?timestamp=');
+    const at = (sec, label) => '<a class="t" href="' + SHARE + '?timestamp=' + sec + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
     if (fs.statSync(HTML).mtimeMs < started - 2000) fail('building the page', 'audit.html was not rewritten');
     else if (!html.includes(SAMPLE.title)) fail('building the page', 'audit.html does not carry the call\'s title');
-    else if (links !== want) fail('building the page', 'it has ' + links + ' times that open the recording, expected ' + want + ': every quote and every still');
-    else if (!html.includes('href="' + SHARE + '?timestamp=85" target="_blank" rel="noopener noreferrer">1:25</a>')) fail('building the page', 'the first quote does not open the recording at 1:25');
+    else if (links !== want) fail('building the page', 'it has ' + links + ' times that open the recording, expected ' + want + ': every quote, every still and strip frame, and every moment seen');
+    else if (!html.includes('<li>' + at(85, '1:25') + '<div><span class="who">You</span> <span class="qt">“Good news first.')) fail('building the page', 'the first quote does not open the recording at 1:25, said by You');
     else if (!html.includes('<a href="' + SHARE + '" target="_blank" rel="noopener noreferrer">The recording</a>')) fail('building the page', 'the header has no link to the recording');
-    else if (count(html, IMG) !== 3) fail('building the page', 'it carries ' + count(html, IMG) + ' stills inside it, expected 3');
+    else if (count(html, IMG) !== pics.imgs) fail('building the page', 'it carries ' + count(html, IMG) + ' pictures inside it, expected ' + pics.imgs);
     else if (!html.includes('<h2>Start with these three</h2>') || !html.includes('<h2>' + SAMPLE.next_meeting.title + '</h2>')) fail('building the page', 'the three to start with or the next meeting is missing');
-    else { built = true; ok('building the page', path.relative(SKILL, HTML) + ', ' + links + ' times that open the recording, 3 stills inside'); }
+    else { built = true; ok('building the page', path.relative(SKILL, HTML) + ', ' + links + ' times that open the recording, ' + pics.imgs + ' pictures inside'); }
+    if (built) {
+      // Every kind of block, drawn the way the approved page draws it.
+      const parts = [
+        ['a moment seen on camera', '<li>' + at(162, '2:42') + '<div><span class="who">On camera</span> <span class="obs">'],
+        ['a phrase said twice, told apart by near', '<li>' + at(77, '1:17') + '<div><span class="who">You</span> <span class="qt">“Does that sound fair?”'],
+        ['the same phrase said later', '<li>' + at(332, '5:32') + '<div><span class="who">You</span> <span class="qt">“Does that sound fair?”'],
+        ['a strip of three frames', '<figure class="strip"><div class="frames c3"><div class="fr">'],
+        ['a table with its figures set right', '<td class="r">$4,200</td>'],
+        ['a fold', '<details class="fold"><summary>The proof that never came up</summary><div class="tuck">'],
+        ['what it won', '<p class="why won"><span class="lab">Why it matters</span>'],
+        ['what it cost', '<p class="why"><span class="lab">Why it matters</span>'],
+        ['the lines to say next time', '<div class="next"><h4>Next time</h4><ul><li>'],
+        ['the note for James', '<aside class="say"><h4>For James</h4>'],
+        ['a subheading', '<h4>What could have answered it</h4>'],
+        ['the line after the three', '<p class="how">The list to work from on your next call is Before your next demo, near the end.</p>'],
+        ['the questions, one tap away', '<details class="fold open-all"><summary>Open all three</summary>'],
+        ['a good answer', '<span class="pill keep mini">Good answer</span>'],
+        ['part of an answer', '<span class="pill change mini">Part of it</span>'],
+        ['a missed one', '<span class="pill bad mini">Missed it</span>'],
+        ['a question never answered', '<span class="who">You</span> <span class="obs">No answer on the call.</span>'],
+        ['the answer for next time', '<p class="rec"><span class="lab">Say next time</span>'],
+        ['what was said back, under You', '<span class="who">You</span> <span class="qt">“Yes. That is the work we do”</span>'],
+        ['a note under a moment', '<span class="note">The win came first, with the map on screen.</span>'],
+        ['a table note', '<p class="aside">Every figure was on the screen and none was said.</p>'],
+        ['a still\'s alt text', 'alt="The ranking map for dispensary near me, nearly every spot green."'],
+        ['a strip frame\'s alt text', 'alt="Three frames of the store owner\'s camera tile, the speaking bars lit, the owner a little closer to the screen in each. Frame 1 of 3."'],
+        ['lines from the standard, printed from it', '<div class="say"><h4>How the standard says it</h4><ul><li><span class="lab">A plain answer first</span><span class="qt">“'
+          + S.stages.flatMap((st) => st.moves).find((m) => m.id === 'M72').example.quote + '”</span><span class="note">Yes or no in the first words, then the reason.</span></li>'],
+        ['a time table, its lengths worked out', '<tr><td>' + at(5, '0:05') + '</td><td>Hello, and Dana on the store</td><td class="r">0:51</td></tr>'],
+        ['a time table\'s last part and total', '<td>Stores near her, and Thursday</td><td class="r">1:29</td></tr></tbody><tfoot><tr><td></td><td>From hello to goodbye</td><td class="r">5:55</td></tr></tfoot>'],
+        ['the marks counted', '<table class="tally"><thead><tr><th></th><th class="r">Did it</th><th class="r">Part of it</th><th class="r">Missed it</th><th class="r">Ask James</th></tr></thead><tbody><tr><td>All 28 lines</td>'],
+        ['a line named for you', '<p class="ln">' + S.scorecard[0].for_you + '</p>'],
+        ['what to keep doing on a line', '<p class="aside"><span class="lab">Keep it up</span> Say what the call covers, invite them to stop you, and wait for the yes.</p>'],
+        ['what to do next time on a line', '<p class="aside"><span class="lab">Next time</span> Say one specific thing from her story back to her before your own background.</p>'],
+        ['the stills line, frames a second apart', 'A row of pictures is the same view a second or so apart'],
+      ];
+      const missing = parts.filter(([, needle]) => !html.includes(needle)).map(([label]) => label);
+      if (count(html, '<div class="fr">') !== 3) missing.push('the strip\'s 3 frames, each with its own time');
+      if (count(html, '<span class="lab">Keep it up</span>') + count(html, '<span class="lab">Next time</span>') !== 26) missing.push('one thing to act on under each of the 26 scored lines');
+      if (/<p class="ln">[^<]*\bthe (rep|prospect)\b/.test(html)) missing.push('line names written to you');
+      if (missing.length) fail('the page\'s blocks', 'missing or drawn wrong: ' + missing.join('; '));
+      else ok('the page\'s blocks', 'moments, a strip, a table, a fold, why, next, James, a subheading and the marked questions');
+    }
   } catch (e) {
     fail('building the page', 'tools/build-page.mjs stopped: ' + firstLine(e.stderr || e.message));
   }
@@ -365,13 +650,24 @@ const variant = (label, dir, page, check, said) => {
     return fail(label, 'stopped: ' + firstLine(e.stdout || e.message));
   }
 };
-variant('a call with no recording link', NOLINK, SAMPLE, (html, P) => {
-  const want = timedOf(P) + 3;
+// It also names one of its own section headings, which takes the place of the default.
+variant('a call with no recording link', NOLINK, { ...SAMPLE, headings: { went_well: 'What to keep doing', to_change: 'What to change on your next call', questions: 'What Dana asked', scores: 'Every line', checklist: 'For your next demo', ask_james: 'For James' },
+  intros: { questions: 'Two of three answers landed in your first sentence. Keep that habit.', scores: 'Read the marks as where this call stood, not as a grade.' } }, (html, P) => {
+  const pics = picturesOf(P);
+  const want = timedOf(P) + pics.times;
   if (html.includes('<a ')) return 'the page still links somewhere';
   if (count(html, '<span class="t">') !== want) return 'it shows ' + count(html, '<span class="t">') + ' plain times, expected ' + want;
-  if (count(html, IMG) !== 3) return 'the stills are not inside the page';
+  if (count(html, IMG) !== pics.imgs) return 'the stills are not inside the page';
+  if (!html.includes('<h2><span class="pill change">Change</span> What to change on your next call</h2>')) return 'the page did not use its own heading';
+  for (const h of ['<h2><span class="pill keep">Keep</span> What to keep doing</h2>', '<h2>What Dana asked</h2>', '<h2>Every line</h2>', '<h2>For your next demo</h2>', '<h2>For James</h2>']) {
+    if (!html.includes(h)) return 'the page did not use its own heading: ' + h.replace(/<[^>]+>/g, '');
+  }
+  for (const t of ['<h2>What Dana asked</h2><p class="aside">Two of three answers landed in your first sentence. Keep that habit.</p>',
+    '<h2>Every line</h2><p class="aside">Read the marks as where this call stood, not as a grade.</p>']) {
+    if (!html.includes(t)) return 'the page did not use its own line under a heading: ' + t.replace(/<[^>]+>/g, ' ').trim();
+  }
   return '';
-}, 'passed and built, every time plain, the stills still shown');
+}, 'passed and built, every time plain, the stills still shown, its own headings and lines used');
 
 // The build refuses a page that was changed after the gate passed it, so a quote nobody said cannot reach
 // a page by being typed in after the check.
@@ -381,7 +677,7 @@ variant('a call with no recording link', NOLINK, SAMPLE, (html, P) => {
     const f = path.join(NOLINK, 'audit', 'page.json');
     const out = path.join(NOLINK, 'audit', 'audit.html');
     const P = readJson(f);
-    P.went_well[0].evidence.quote = 'You rank number one everywhere on your map.';
+    firstQuote(P).quote = 'You rank number one everywhere on your map.';
     writeJson(f, P);
     const before = fs.existsSync(out) ? fs.statSync(out).mtimeMs : 0;
     const said = toolFails('build-page.mjs', [NOLINK]);
@@ -395,17 +691,20 @@ variant('a call with no recording link', NOLINK, SAMPLE, (html, P) => {
 }
 
 // The other clocks. A trimmed start: every link opens the video at the quote's place in it, which is the
-// transcript time less the trim, and the transcript time shows under the quote.
+// transcript time less the trim, and the transcript time rides along as the link's title, not as a line.
 variant('a recording with a trimmed start', TRIM, SAMPLE, (html, P) => {
-  const q = P.went_well[0].evidence;
+  const q = firstQuote(P);
   if (q.at !== '1:25' || q.at_video !== '1:20' || q.t_video !== 80) {
     return 'the first quote was timed ' + q.at + ', ' + q.at_video + ' in the video, video second ' + q.t_video + ', expected 1:25, 1:20 and 80';
   }
   if (!/\b5 seconds\b/.test(P.clock_note || '')) return 'the clock note is missing, or does not say 5 seconds';
-  if (!html.includes('href="' + SHARE + '?timestamp=80" target="_blank" rel="noopener noreferrer">1:20</a>')) return 'the first quote does not open the recording at 1:20';
-  if (!html.includes('1:25 in the transcript')) return 'the first quote does not show its transcript time';
+  if (!html.includes('href="' + SHARE + '?timestamp=80" target="_blank" rel="noopener noreferrer" title="1:25 in the transcript">1:20</a>')) {
+    return 'the first quote does not open the recording at 1:20 with its transcript time as the title';
+  }
+  if (html.includes('<span class="note tt">')) return 'quotes still carry a second time line under them';
   const links = count(html, '<a class="t" href="' + SHARE + '?timestamp=');
-  if (links !== timedOf(P) + 3) return 'it has ' + links + ' times that open the recording, expected ' + (timedOf(P) + 3);
+  const want = timedOf(P) + picturesOf(P).times;
+  if (links !== want) return 'it has ' + links + ' times that open the recording, expected ' + want;
   return '';
 }, 'every time opens the video 5 seconds before its transcript time');
 // Edited after it was transcribed: no place in the video can be known, so no quote time is a link.
@@ -413,16 +712,20 @@ variant('a recording edited after transcribing', EDITED, SAMPLE, (html, P) => {
   if (JSON.stringify(P).includes('"t_video"')) return 'the gate gave quotes a place in the video, which an edited recording cannot tell';
   if (count(html, '<a class="t"') !== 0) return 'it has ' + count(html, '<a class="t"') + ' time links, expected none';
   if (!html.includes('rel="noopener noreferrer">The recording</a>')) return 'the header has no link to the recording';
-  const chips = [...html.matchAll(/<figcaption><span class="t">([^<]*)<\/span>/g)].map((m) => m[1]);
-  if (chips.length !== 3 || !chips.every((c) => c.endsWith(' in the video'))) return 'the still times do not say they are video times: ' + chips.join(', ');
+  // Every still, every strip frame and every moment seen is on the video clock, and says so.
+  const want = picturesOf(P).times;
+  const marked = count(html, ' in the video</span>');
+  const stills = [...html.matchAll(/<figcaption><span class="t">([^<]*)<\/span>/g)].map((m) => m[1]);
+  if (marked !== want || !stills.every((c) => c.endsWith(' in the video'))) return 'the video times do not say they are video times: ' + marked + ' of ' + want + ' do';
   return '';
-}, 'every time plain, the stills marked as video times');
+}, 'every time plain, stills and moments seen marked as video times');
 // Its length could not be read: the quote times are transcript times, so only the stills open it.
-variant('a recording of unknown length', UNKNOWN, SAMPLE, (html, P) => {
+variant('a recording of unknown length', UNKNOWN, withoutTimetables(SAMPLE), (html, P) => {
+  const want = picturesOf(P).times;
   if (JSON.stringify(P).includes('"t_video"')) return 'the gate gave quotes a place in the video it cannot know';
-  if (count(html, '<a class="t"') !== 3) return 'it has ' + count(html, '<a class="t"') + ' time links, expected the 3 stills only';
+  if (count(html, '<a class="t"') !== want) return 'it has ' + count(html, '<a class="t"') + ' time links, expected ' + want + ', the stills and moments seen only';
   return '';
-}, 'quote times plain, only the 3 stills open the recording');
+}, 'quote times plain, only the stills and moments seen open the recording');
 // A still file that is not a picture is named by the gate, with the command that takes it again.
 {
   const label = 'the gate, on an empty still file';
@@ -435,8 +738,7 @@ variant('a recording of unknown length', UNKNOWN, SAMPLE, (html, P) => {
   } else ok(label, 'refused it, and gave the command that takes it again');
 }
 {
-  const bare = structuredClone(SAMPLE);
-  for (const k of ['went_well', 'to_change', 'questions']) for (const it of bare[k] || []) delete it.still;
+  const bare = withoutPictures(SAMPLE);
   variant('a call from a transcript file only', TEXTONLY, bare, (html) => {
     if (html.includes('<a ')) return 'the page links somewhere';
     if (html.includes('class="t"')) return 'it shows times that a transcript file cannot give';
@@ -444,6 +746,56 @@ variant('a recording of unknown length', UNKNOWN, SAMPLE, (html, P) => {
     if (!html.includes('<h2>Start with these three</h2>')) return 'the three to start with are missing';
     return '';
   }, 'passed and built, no times, links or stills needed');
+}
+// A page in the older simple form passes the gate and builds as it always did, under the approved headings.
+variant('a page in the older simple form', OLDFORM, OLD, (html, P) => {
+  const want = timedOf(P) + 3;
+  const links = count(html, '<a class="t" href="' + SHARE + '?timestamp=');
+  if (links !== want) return 'it has ' + links + ' times that open the recording, expected ' + want + ': every quote and every still';
+  if (count(html, IMG) !== 3) return 'it carries ' + count(html, IMG) + ' stills inside it, expected 3';
+  if (!html.includes('<h2><span class="pill keep">Keep</span> What you did well</h2>') || !html.includes('<h2>Their questions, and what to say next time</h2>')) {
+    return 'its sections do not carry the approved headings';
+  }
+  return '';
+}, 'passed and built as before, every quote and still, the approved headings');
+{
+  const P = structuredClone(SAMPLE);
+  const mark = ' <i>x</i> & "y"';
+  ww(P, 0)[0].p += mark;
+  evOf(ww(P, 0))[0].note += mark;
+  blockOf(ww(P, 0), 'fig').fig.caption += mark;
+  blockOf(ww(P, 0), 'fig').fig.alt += mark;
+  blockOf(tc(P, 0), 'table').table.rows[0][2] += mark;
+  blockOf(tc(P, 0), 'table').table.note += mark;
+  blockOf(tc(P, 2), 'fold').fold.label += mark;
+  P.headings = { scores: 'Every line' + mark };
+  // Symbols are not words, so the quote is still the transcript's words: it shows them as text.
+  evOf(ww(P, 1))[3].quote = 'Sounds & <> good.';
+  variant('markup typed into the page', ESCAPE, P, (html) => {
+    if (/<\/?i>/.test(html)) return 'markup typed into the page was drawn as markup';
+    if (count(html, '&lt;i&gt;x&lt;/i&gt; &amp; “y”') !== 7) return 'markup typed into the prose is not shown as text: ' + count(html, '&lt;i&gt;x&lt;/i&gt; &amp; “y”') + ' of 7';
+    if (!html.includes('alt="The ranking map for dispensary near me, nearly every spot green. &lt;i&gt;x&lt;/i&gt; &amp; &quot;y&quot;"')) return 'an alt text was not escaped';
+    if (!html.includes('“Sounds &amp; &lt;&gt; good.”')) return 'a quote was not escaped';
+    return '';
+  }, 'every kind of string shown as text, never as markup');
+}
+
+// A strip cut wide and low is drawn two across, so the speaking bars stay readable, and one whose frames
+// are far apart is not described as a second apart. With a second person on the call who asked nothing,
+// the questions are still named for the one who asked them.
+{
+  const P = structuredClone(SAMPLE);
+  const st = stripOf(P);
+  st.strip = [161, 163, 215];
+  st.crop = { left: 0, top: 100, width: 1000, height: 300 };
+  P.people = ['Dana', 'Sam'];
+  variant('a wide strip, frames far apart', WIDE, P, (html) => {
+    if (!html.includes('<figure class="strip"><div class="frames c2 wide">')) return 'a wide crop was not drawn two across';
+    if (html.includes('a second or so apart')) return 'How this audit was done says the frames are a second or so apart, and they are not';
+    if (!html.includes('A row of pictures shows the screen at the time under each frame.')) return 'How this audit was done does not describe the row of pictures';
+    if (!html.includes('<h2>Dana’s questions, and what to say next time</h2>')) return 'the questions are not named for the one who asked them';
+    return '';
+  }, 'drawn two across, not described as a second apart, questions named for who asked');
 }
 
 // The recording link is only ever written into the page's own links: never into page.json and never
@@ -507,8 +859,9 @@ if (!chrome) {
             + (asked.join(', ') || 'none of the three') + '. Install the skill again, see README.md.');
         }
 
-        const order = ['Start with these three', 'What went well', 'What to change', SAMPLE.next_meeting.title,
-          'What they asked you', 'The twenty eight lines', 'Before your next call', 'Worth asking James', 'How this audit was done'];
+        const order = ['Start with these three', 'What you did well', 'What to change, biggest first', SAMPLE.next_meeting.title,
+          'Dana’s questions, and what to say next time', 'The full audit, line by line', 'Before your next demo',
+          'Short answers to get from James', 'How this audit was done'];
         const h2 = await page.$$eval('h2', (els) => els.map((e) => e.textContent.trim()));
         const at = order.map((t) => h2.findIndex((x) => x.endsWith(t)));
         // The three to start with and the next meeting are counted item by item, not just by their headings.
@@ -524,15 +877,25 @@ if (!chrome) {
 
         const imgs = await page.$$eval('figure img', (els) => Promise.all(els.map(async (i) => {
           try { await i.decode(); } catch { /* a still that will not draw shows as 0 wide */ }
-          return { w: i.naturalWidth, shown: Math.round(i.getBoundingClientRect().width), small: i.closest('figure').classList.contains('small') };
+          const r = i.getBoundingClientRect(); const f = i.closest('figure');
+          return { w: i.naturalWidth, shown: Math.round(r.width), top: Math.round(r.top), small: f.classList.contains('small'), strip: f.classList.contains('strip') };
         })));
         const small = imgs.filter((i) => i.small);
-        if (imgs.length === 3 && imgs.every((i) => i.w > 0) && imgs.some((i) => i.w === 960) && small.length === 1 && small[0].shown <= 320) {
-          ok('the stills in Chrome', '3 drawn from inside the page, one cropped, one kept small');
+        const strip = imgs.filter((i) => i.strip);
+        if (imgs.length === 6 && imgs.every((i) => i.w > 0) && imgs.some((i) => i.w === 960) && small.length === 1 && small[0].shown <= 320
+          && strip.length === 3 && strip.every((i) => i.w === 590 && i.shown < 300 && i.top === strip[0].top)) {
+          ok('the stills in Chrome', '6 drawn from inside the page: one cropped, one kept small, a strip of 3 frames side by side');
         } else {
-          fail('the stills in Chrome', 'expected 3 stills drawn, one 960 wide from its crop and one at most 320 wide, got '
+          fail('the stills in Chrome', 'expected 6 pictures drawn: one 960 wide from its crop, one at most 320 wide, and 3 strip frames 590 wide side by side, got '
             + JSON.stringify(imgs));
         }
+        // The fold and the questions start closed, one tap away, as on the approved page.
+        const shut = await page.evaluate(() => ({
+          closed: document.querySelectorAll('details.fold:not([open])').length,
+          asked: document.querySelectorAll('details.open-all > article.pt').length,
+        }));
+        if (shut.closed === 2 && shut.asked === 3) ok('the folds in Chrome', 'the fold and the three questions sit closed, one tap away');
+        else fail('the folds in Chrome', 'expected 2 closed folds, one holding the 3 questions, got ' + JSON.stringify(shut));
 
         await page.setViewportSize({ width: 390, height: 844 });
         const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

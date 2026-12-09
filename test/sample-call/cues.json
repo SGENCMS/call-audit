@@ -4,7 +4,7 @@
  "props": {
   "call": { "title": "Sample Dispensary demo (made up for the self test)", "duration_minutes": 6 },
   "transcriptCues": [[
-   { "speaker_name": "Rep", "start_time": 5, "end_time": 15, "text": "Thanks for making the time today. I will share my screen in a moment, but first, tell me a little about the store." },
+   { "speaker_name": "Rep", "start_time": 5, "end_time": 15, "text": "Thanks for making the time today, Dana. I will share my screen in a moment, but first, tell me a little about the store." },
    { "speaker_name": "Store owner", "start_time": 16, "end_time": 30, "text": "Sure. We have one location, we opened about two years ago, and most of our new customers find us on Google." },
    { "speaker_name": "Rep", "start_time": 31, "end_time": 45, "text": "That helps. How many new customers would you say walk in on a normal day?" },
    { "speaker_name": "Store owner", "start_time": 46, "end_time": 55, "text": "Maybe fifteen new faces a day, more on weekends." },
@@ -16,8 +16,8 @@
    { "speaker_name": "Rep", "start_time": 176, "end_time": 210, "text": "Yes. That is the work we do, and the rankings are guaranteed at three, six and twelve months." },
    { "speaker_name": "Store owner", "start_time": 211, "end_time": 230, "text": "What would it cost us?" },
    { "speaker_name": "Rep", "start_time": 231, "end_time": 270, "text": "Let me put the packages up so you can see them side by side." },
-   { "speaker_name": "Store owner", "start_time": 271, "end_time": 300, "text": "Okay. I need to talk it over with my co-owner before we decide anything." },
-   { "speaker_name": "Rep", "start_time": 301, "end_time": 340, "text": "Of course. Can we put fifteen minutes on the calendar for Thursday so you can both see it?" },
+   { "speaker_name": "Store owner", "start_time": 271, "end_time": 300, "text": "Okay. Do you work with other stores near us? I need to talk it over with my co-owner before we decide anything." },
+   { "speaker_name": "Rep", "start_time": 301, "end_time": 340, "text": "Of course. Can we put fifteen minutes on the calendar for Thursday so you can both see it? Does that sound fair?" },
    { "speaker_name": "Store owner", "start_time": 341, "end_time": 350, "text": "Thursday works." }
   ]]
  }

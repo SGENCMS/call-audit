@@ -1,0 +1,251 @@
+{
+ "title": "Your call with Sample Dispensary",
+ "eyebrow": "Call audit (sample)",
+ "meta": "Sample Dispensary, a made up call for the self test, 6 minutes",
+ "lead": [
+  "A short, friendly call that found the gap fast and got a next step, but the price was never said out loud and the call ended before any proof. This is a made up call that ships with the skill, so this page is a sample of what an audit looks like."
+ ],
+ "start_with": [
+  {
+   "headline": "Say the price out loud",
+   "text": "Read the figure off the packages slide while it is on screen, then stop and let them answer."
+  },
+  {
+   "headline": "Say their number back",
+   "text": "They told you fifteen new faces a day. Repeat it to them before you show the gap, so the gap is measured in their own customers."
+  },
+  {
+   "headline": "Ask who decides before the price",
+   "text": "You learned about the co-owner only after the packages went up. Ask who else decides in the first few minutes."
+  }
+ ],
+ "went_well": [
+  {
+   "headline": "Good news first, then the gap",
+   "why": "You opened their numbers on what they do well, then named the phrase they are missing in plain words. That order keeps an owner listening instead of defending.",
+   "evidence": {
+    "quote": "Good news first. You rank in the top three for dispensary near me across most of your map."
+   },
+   "still": {
+    "video_second": 85,
+    "caption": "The map was up with nearly every spot green, so the good news was on screen while you said it.",
+    "small": false
+   }
+  },
+  {
+   "headline": "A clear agenda with a yes",
+   "why": "You said what the call would cover, invited them to stop you, and asked for agreement before showing anything.",
+   "evidence": {
+    "quote": "Stop me anytime. Does that sound fair?"
+   }
+  },
+  {
+   "headline": "They talked first",
+   "why": "You asked about the store before any screen went up, so the call opened on their business and not on your slides.",
+   "evidence": {
+    "quote": "tell me a little about the store"
+   }
+  }
+ ],
+ "to_change": [
+  {
+   "headline": "Say the price out loud",
+   "why": "They asked what it would cost and you put the slide up without saying a figure, so the number never landed and the call went straight to talking it over.",
+   "evidence": {
+    "quote": "Let me put the packages up so you can see them side by side."
+   },
+   "next_time": "Read the figure off the slide while it is on screen: Marketing Pro is $4,200 a month for the first location.",
+   "still": {
+    "video_second": 240,
+    "caption": "The packages slide was up with every figure on it, yet the one they asked about was never said aloud.",
+    "crop": {
+     "left": 40,
+     "top": 70,
+     "width": 960,
+     "height": 600
+    }
+   }
+  },
+  {
+   "headline": "Pin down the time, not just the day",
+   "why": "Thursday with both owners is a good next step, but without a time it is easy to lose.",
+   "evidence": {
+    "quote": "Can we put fifteen minutes on the calendar for Thursday so you can both see it?"
+   },
+   "next_time": "Offer two times: Thursday at ten or at two, which works for you both?"
+  },
+  {
+   "headline": "Promise the recording and the links",
+   "why": "The recording and the links were never promised, so they left with nothing to go back to after the call.",
+   "next_time": "Before the first data screen, say: I am recording this, and after the call I will send you the recording and every link I show you."
+  }
+ ],
+ "next_meeting": {
+  "title": "Before Thursday",
+  "intro": "Both owners see it on Thursday. Have these settled first.",
+  "items": [
+   "A time for Thursday, because only the day was agreed.",
+   "The package you will show them, with its price read off the packages slide.",
+   "What the co-owner will want to see, so the call answers them too."
+  ]
+ },
+ "questions": [
+  {
+   "asked": "What it would cost",
+   "evidence": {
+    "quote": "What would it cost us?"
+   },
+   "how_it_went": "You moved to the packages slide, which was right, but did not say the figure.",
+   "say_next_time": "Read the price off the packages slide in front of you, then stop and let them answer.",
+   "still": {
+    "video_second": 215,
+    "caption": "The speaking bars are on the store owner's tile as they ask what it would cost, so the question is theirs.",
+    "small": true
+   }
+  }
+ ],
+ "scores": {
+  "S01": {
+   "score": 1,
+   "reason": "They talked about the store before any screen was shared, but nothing specific was reflected back.",
+   "evidence": {
+    "quote": "tell me a little about the store"
+   }
+  },
+  "S02": {
+   "score": 2,
+   "reason": "Said what the call would cover, invited interruptions and got a spoken yes.",
+   "evidence": {
+    "quote": "Stop me anytime. Does that sound fair?"
+   }
+  },
+  "S03": {
+   "score": 0,
+   "reason": "The recording and the links were never promised."
+  },
+  "S04": {
+   "score": 1,
+   "reason": "Asked about the store and new customers a day; where they come from was volunteered, and role and who decides were not asked."
+  },
+  "S05": {
+   "score": 1,
+   "reason": "Asked for the count but never repeated the number back.",
+   "evidence": {
+    "quote": "How many new customers would you say walk in on a normal day?"
+   }
+  },
+  "S06": {
+   "score": 0,
+   "reason": "Learned another owner decides only after the price, and without asking. Who runs their marketing was never asked."
+  },
+  "S07": {
+   "score": 2,
+   "reason": "Good news first, then the phrase they do not rank for, stated plainly.",
+   "evidence": {
+    "quote": "The gap is weed near me."
+   }
+  },
+  "S08": {
+   "score": 2,
+   "reason": "The weak number came about two minutes in, well inside the target."
+  },
+  "S09": {
+   "score": 0,
+   "reason": "The missing phrase was never sized."
+  },
+  "S10": {
+   "score": 0,
+   "reason": "The gap was never turned into customers missed per day."
+  },
+  "S11": {
+   "score": 0,
+   "reason": "The current site was not covered."
+  },
+  "S12": {
+   "score": 0,
+   "reason": "The site already built for them was not shown."
+  },
+  "S13": {
+   "score": 0,
+   "reason": "The agency rank was not shown."
+  },
+  "S14": {
+   "score": 1,
+   "reason": "Gave the guarantee periods but not semi exclusivity.",
+   "evidence": {
+    "quote": "the rankings are guaranteed at three, six and twelve months"
+   }
+  },
+  "S15": {
+   "score": 0,
+   "reason": "The chart and the case were not shown."
+  },
+  "S16": {
+   "score": 0,
+   "reason": "No client result was shown."
+  },
+  "S17": {
+   "score": 0,
+   "reason": "The packages went up but no price was said aloud."
+  },
+  "S18": {
+   "score": 2,
+   "reason": "After the packages went up the prospect spoke next, and no discount was raised."
+  },
+  "S19": {
+   "score": 0,
+   "reason": "The packages appeared with about two minutes left, far short of ten."
+  },
+  "S20": {
+   "score": 1,
+   "reason": "The fix question got a direct yes; the cost question got a slide but no figure."
+  },
+  "S21": {
+   "score": 0,
+   "reason": "Never invited questions after the packages."
+  },
+  "S22": {
+   "score": 1,
+   "reason": "A tie down at the agenda only."
+  },
+  "S23": {
+   "score": 0,
+   "reason": "Their reaction was not checked at the set points."
+  },
+  "S24": {
+   "score": 1,
+   "reason": "A day and both owners, but no time.",
+   "evidence": {
+    "quote": "Can we put fifteen minutes on the calendar for Thursday so you can both see it?"
+   }
+  },
+  "S25": {
+   "score": 0,
+   "reason": "Nothing was promised to be sent."
+  },
+  "S26": {
+   "score": null,
+   "reason": "This sample call has only three stills, which cannot show every slide.",
+   "ask_james": "Only three stills, so the slides cannot all be checked."
+  },
+  "S27": {
+   "score": null,
+   "reason": "This sample call has only three stills, which cannot show the whole screen share.",
+   "ask_james": "Only three stills, so the screen cannot be checked end to end."
+  },
+  "S28": {
+   "score": 1,
+   "reason": "Six minutes against a target of thirty; the prospect spoke a little over a quarter of the words."
+  }
+ },
+ "checklist": [
+  "Say the package price aloud while the slide is on screen.",
+  "Repeat their new customer count back to them.",
+  "Ask who decides before the price slide.",
+  "Book the next step with a day, a time and who will be there."
+ ],
+ "ask_james": [
+  "This sample has only three stills, so the two screen lines are left open."
+ ],
+ "method": "Made by the call audit self test from a made up call. Every quote was checked against that call's transcript."
+}

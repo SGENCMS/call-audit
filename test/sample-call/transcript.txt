@@ -1,8 +1,8 @@
 Title: Sample Dispensary demo (made up for the self test)
 Paragraphs: 15 | first line at 0:05 | last line ends 5:50 | video 6:00
-Words by label (the labels a recording puts on speakers are often wrong, read them as a hint): Rep 170 | Store owner 64
+Words by label (the labels a recording puts on speakers are often wrong, read them as a hint): Rep 175 | Store owner 72
 
-[0:05] Rep: Thanks for making the time today. I will share my screen in a moment, but first, tell me a little about the store.
+[0:05] Rep: Thanks for making the time today, Dana. I will share my screen in a moment, but first, tell me a little about the store.
 [0:16] Store owner: Sure. We have one location, we opened about two years ago, and most of our new customers find us on Google.
 [0:31] Rep: That helps. How many new customers would you say walk in on a normal day?
 [0:46] Store owner: Maybe fifteen new faces a day, more on weekends.
@@ -14,6 +14,6 @@ Words by label (the labels a recording puts on speakers are often wrong, read th
 [2:56] Rep: Yes. That is the work we do, and the rankings are guaranteed at three, six and twelve months.
 [3:31] Store owner: What would it cost us?
 [3:51] Rep: Let me put the packages up so you can see them side by side.
-[4:31] Store owner: Okay. I need to talk it over with my co-owner before we decide anything.
-[5:01] Rep: Of course. Can we put fifteen minutes on the calendar for Thursday so you can both see it?
+[4:31] Store owner: Okay. Do you work with other stores near us? I need to talk it over with my co-owner before we decide anything.
+[5:01] Rep: Of course. Can we put fifteen minutes on the calendar for Thursday so you can both see it? Does that sound fair?
 [5:41] Store owner: Thursday works.

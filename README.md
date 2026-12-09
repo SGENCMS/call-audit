@@ -2,10 +2,14 @@
 
 Audits one of your recorded demo calls against the Dispenza demo standard. You get back a page you
 can read in ten minutes, in the dark Dispenza look: the three things to start with on your next
-call, what went well, what to change and the line to say next time, the questions the prospect asked
-and the answer to each, and all twenty eight scorecard lines marked. Every quote on the page is
-checked word for word against your recording, and its time opens your recording at that moment, so
-you can hear it yourself. Where what was on screen matters, a still of the screen sits under it.
+call, then what you did well and what to change, biggest first. Each point says what happened and
+lists the moments in the call that show it, with who said what and when. Where what was on screen
+matters, a still of the screen, a strip of frames or a short table of the figures sits beside those
+moments, and every thing to change ends with what it cost and the words to say next time. Then come
+the questions the prospect asked, each with what you said back, marked good, part of it or missed,
+and all twenty eight scorecard lines marked, each with what to keep doing or do next time. Every quote on the page is checked
+word for word against your recording, and its time opens your recording at that moment, so you can
+hear it yourself.
 
 It runs on your own computer, inside Claude Code.
 
@@ -179,7 +183,8 @@ recording. Claude fixes it and runs it again. Nothing unchecked reaches you: the
 built from exactly what the gate passed.
 
 **A CLOCK NOTE**: the start of the recording was trimmed after it was transcribed. Nothing to fix.
-The audit shows every quote at its transcript time and at its time in the video.
+Every time on the page is its place in the video as it plays today, and a note at the top says how
+much earlier that is than the transcript.
 
 **A CLOCK WARNING**: the recording was edited somewhere other than the start after it was
 transcribed. The audit still runs, but quote times come from the transcript, may not match the

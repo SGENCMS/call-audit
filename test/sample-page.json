@@ -2,8 +2,9 @@
  "title": "Your call with Sample Dispensary",
  "eyebrow": "Call audit (sample)",
  "meta": "Sample Dispensary, a made up call for the self test, 6 minutes",
+ "people": ["Dana"],
  "lead": [
-  "A short, friendly call that found the gap fast and got a next step, but the price was never said out loud and the call ended before any proof. This is a made up call that ships with the skill, so this page is a sample of what an audit looks like."
+  "A short, friendly call that found the gap fast and got a next step, but the price was never said out loud, one question went unanswered and the call ended before any proof. This is a made up call that ships with the skill, so this page is a sample of what an audit looks like."
  ],
  "start_with": [
   {
@@ -12,72 +13,127 @@
   },
   {
    "headline": "Say their number back",
-   "text": "They told you fifteen new faces a day. Repeat it to them before you show the gap, so the gap is measured in their own customers."
+   "text": "Dana told you fifteen new faces a day. Repeat it to her before you show the gap, so the gap is measured in her own customers."
   },
   {
-   "headline": "Ask who decides before the price",
-   "text": "You learned about the co-owner only after the packages went up. Ask who else decides in the first few minutes."
+   "headline": "Answer every question before you move on",
+   "text": "Dana asked whether you work with stores near her and never heard an answer. Answer first, then book the next step."
   }
  ],
+ "start_with_after": "The list to work from on your next call is Before your next demo, near the end.",
  "went_well": [
   {
    "headline": "Good news first, then the gap",
-   "why": "You opened their numbers on what they do well, then named the phrase they are missing in plain words. That order keeps an owner listening instead of defending.",
-   "evidence": {
-    "quote": "Good news first. You rank in the top three for dispensary near me across most of your map."
-   },
-   "still": {
-    "video_second": 85,
-    "caption": "The map was up with nearly every spot green, so the good news was on screen while you said it.",
-    "small": false
-   }
+   "blocks": [
+    { "p": "You opened Dana's numbers on what the store does well, then named the phrase it is missing in plain words. That order keeps an owner listening instead of defending, and Dana asked for the fix on her own." },
+    { "ev": [
+     { "who": "you", "quote": "Good news first. You rank in the top three for dispensary near me across most of your map.", "note": "The win came first, with the map on screen." },
+     { "who": "you", "quote": "The gap is weed near me.", "note": "Then the gap, in one plain sentence." },
+     { "who": "Dana", "quote": "I did not know that. Is that something you can fix?" },
+     { "see": 162, "label": "On camera", "note": "Dana's speaking bars are lit and she leans in toward her screen." }
+    ] },
+    { "fig": { "video_second": 85, "caption": "The map was up with nearly every spot green, so the good news was on screen while you said it.", "alt": "The ranking map for dispensary near me, nearly every spot green." } },
+    { "fig": { "strip": [161, 162, 163], "crop": { "left": 650, "top": 110, "width": 590, "height": 500 }, "caption": "Dana's camera, one frame a second as she answers the gap. Blue bars in the corner of a tile mean that person is talking, and dots mean quiet. She is closer to her screen by the third frame.", "alt": "Three frames of the store owner's camera tile, the speaking bars lit, the owner a little closer to the screen in each." } },
+    { "why": "A weak number said in plain words is what makes an owner ask for the fix, and Dana did." }
+   ]
   },
   {
    "headline": "A clear agenda with a yes",
-   "why": "You said what the call would cover, invited them to stop you, and asked for agreement before showing anything.",
-   "evidence": {
-    "quote": "Stop me anytime. Does that sound fair?"
-   }
+   "blocks": [
+    { "p": "You said what the call would cover, invited Dana to stop you, and asked for a yes before showing anything." },
+    { "ev": [
+     { "who": "you", "quote": "Here is what we will cover." },
+     { "who": "you", "quote": "Stop me anytime." },
+     { "who": "you", "quote": "Does that sound fair?", "near": 77, "note": "The first time you asked it, at the agenda." },
+     { "who": "Dana", "quote": "Sounds good." }
+    ] }
+   ]
   },
   {
-   "headline": "They talked first",
-   "why": "You asked about the store before any screen went up, so the call opened on their business and not on your slides.",
-   "evidence": {
-    "quote": "tell me a little about the store"
-   }
+   "headline": "Dana talked first",
+   "blocks": [
+    { "p": "You asked about the store before any screen went up, so the call opened on her business and not on your slides." },
+    { "ev": [
+     { "who": "you", "quote": "tell me a little about the store" },
+     { "who": "Dana", "quote": "most of our new customers find us on Google", "note": "Where her new customers come from, in her own words." },
+     { "who": "Dana", "quote": "Maybe fifteen new faces a day" }
+    ] }
+   ]
   }
  ],
  "to_change": [
   {
    "headline": "Say the price out loud",
-   "why": "They asked what it would cost and you put the slide up without saying a figure, so the number never landed and the call went straight to talking it over.",
-   "evidence": {
-    "quote": "Let me put the packages up so you can see them side by side."
-   },
-   "next_time": "Read the figure off the slide while it is on screen: Marketing Pro is $4,200 a month for the first location.",
-   "still": {
-    "video_second": 240,
-    "caption": "The packages slide was up with every figure on it, yet the one they asked about was never said aloud.",
-    "crop": {
-     "left": 40,
-     "top": 70,
-     "width": 960,
-     "height": 600
-    }
-   }
+   "blocks": [
+    { "p": "Dana asked what it would cost and you put the slide up without saying a figure, so the number never landed and the call went straight to talking it over." },
+    { "ev": [
+     { "who": "Dana", "quote": "What would it cost us?" },
+     { "who": "you", "quote": "Let me put the packages up so you can see them side by side.", "note": "The slide went up, but no figure was said." },
+     { "see": 240, "label": "On screen", "note": "The packages slide, with all three prices on it." },
+     { "who": "Dana", "quote": "I need to talk it over with my co-owner before we decide anything.", "note": "The next thing Dana said." }
+    ] },
+    { "fig": { "video_second": 240, "crop": { "left": 40, "top": 70, "width": 960, "height": 600 }, "caption": "The packages slide was up with every figure on it, yet the one Dana asked about was never said aloud.", "alt": "The packages slide, three packages with a monthly price on each." } },
+    { "fig": { "video_second": 215, "small": true, "caption": "The speaking bars are on Dana's tile as she asks what it would cost, so the question is hers.", "alt": "The two camera tiles, the store owner's speaking bars lit." } },
+    { "table": {
+     "caption": "What was on the slide, and what was said",
+     "head": ["Package", "On the slide", "Said out loud"],
+     "rows": [["Starter", "$2,500", "Nothing"], ["Marketing Pro", "$4,200", "Nothing"], ["Premium", "$6,500", "Nothing"]],
+     "note": "Every figure was on the screen and none was said."
+    } },
+    { "timetable": {
+     "caption": "Where the six minutes went",
+     "rows": [[5, "Hello, and Dana on the store"], [56, "The agenda, and her yes"], [85, "Good news, then the gap"], [161, "Her question, and your yes"], [211, "What it would cost, and the packages"], [271, "Stores near her, and Thursday"]],
+     "total_label": "From hello to goodbye"
+    } },
+    { "why": "A price an owner only sees is a price they work out alone, and the call went straight to talking it over with someone else." },
+    { "next": [
+     "Read the figure off the slide while it is on screen: \"Marketing Pro is $4,200 a month for the first location.\"",
+     "Then stop, and let Dana speak first."
+    ] },
+    { "james": "Whether to read one package first or all three is for James to decide. Ask him which he wants." }
+   ]
   },
   {
    "headline": "Pin down the time, not just the day",
-   "why": "Thursday with both owners is a good next step, but without a time it is easy to lose.",
-   "evidence": {
-    "quote": "Can we put fifteen minutes on the calendar for Thursday so you can both see it?"
-   },
-   "next_time": "Offer two times: Thursday at ten or at two, which works for you both?"
+   "blocks": [
+    { "p": "Thursday with both owners is a good next step, but without a time it is easy to lose." },
+    { "ev": [
+     { "who": "you", "quote": "Can we put fifteen minutes on the calendar for Thursday so you can both see it?" },
+     { "who": "you", "quote": "Does that sound fair?", "near": 333, "note": "The same check you used at the agenda, this time for the meeting." },
+     { "who": "Dana", "quote": "Thursday works." }
+    ] },
+    { "why": "A day with no time is a meeting that can slip, and the co-owner has not heard any of this yet." },
+    { "next": [
+     "Offer two times: \"Thursday at ten or at two, which works for you both?\"",
+     "Say who will be there, and send the invite before you hang up."
+    ] }
+   ]
   },
   {
-   "headline": "Promise the recording and the links",
-   "why": "The recording and the links were never promised, so they left with nothing to go back to after the call.",
-   "next_time": "Before the first data screen, say: I am recording this, and after the call I will send you the recording and every link I show you."
+   "headline": "Answer every question before you move on",
+   "blocks": [
+    { "p": "Dana asked whether you work with other stores near her, and your next words went to the calendar, so the question was never answered." },
+    { "ev": [
+     { "who": "Dana", "quote": "Do you work with other stores near us?" },
+     { "who": "you", "quote": "Of course.", "note": "Your next words, and then the calendar." }
+    ] },
+    { "sub": "What could have answered it" },
+    { "p": "A client result from a store nearby would have answered Dana and given the call the proof it never had." },
+    { "fold": { "label": "The proof that never came up", "blocks": [
+     { "p": "The chart, the case and a client result were never shown. Each one answers a question like this before it is asked." },
+     { "ev": [
+      { "who": "you", "quote": "the rankings are guaranteed at three, six and twelve months", "note": "The guarantee was the only proof you offered." }
+     ] }
+    ] } },
+    { "say": [
+     { "move": "M72", "label": "A plain answer first", "note": "Yes or no in the first words, then the reason." },
+     { "move": "M71", "label": "Asking for questions" }
+    ] },
+    { "why": "An unanswered question goes home with the owner, and it is the one the co-owner will ask about." },
+    { "next": [
+     "\"Good question. Yes, and here is one of them.\" Then show a client result from a store like hers."
+    ] }
+   ]
   }
  ],
  "next_meeting": {
@@ -86,22 +142,30 @@
   "items": [
    "A time for Thursday, because only the day was agreed.",
    "The package you will show them, with its price read off the packages slide.",
+   "An answer to Dana's question about other stores near her, with a client result to show.",
    "What the co-owner will want to see, so the call answers them too."
   ]
  },
  "questions": [
   {
-   "asked": "What it would cost",
-   "evidence": {
-    "quote": "What would it cost us?"
-   },
-   "how_it_went": "You moved to the packages slide, which was right, but did not say the figure.",
-   "say_next_time": "Read the price off the packages slide in front of you, then stop and let them answer.",
-   "still": {
-    "video_second": 215,
-    "caption": "The speaking bars are on the store owner's tile as they ask what it would cost, so the question is theirs.",
-    "small": true
-   }
+   "ask": { "who": "Dana", "quote": "Is that something you can fix?" },
+   "said": { "quote": "Yes. That is the work we do" },
+   "mark": "good",
+   "note": "Yes first, then what backs it. That is the pattern to keep."
+  },
+  {
+   "ask": { "who": "Dana", "quote": "What would it cost us?" },
+   "said": { "quote": "Let me put the packages up so you can see them side by side." },
+   "mark": "part",
+   "note": "Putting the packages up was right, but the figure was never said, so the question was only half answered.",
+   "say_next_time": "Read the price off the packages slide in front of you, then stop and let them answer."
+  },
+  {
+   "ask": { "who": "Dana", "quote": "Do you work with other stores near us?" },
+   "said": null,
+   "mark": "miss",
+   "note": "It went unanswered, and the call moved on to Thursday.",
+   "say_next_time": "Yes, and here is one of them. Then show a client result from a store like hers."
   }
  ],
  "scores": {
@@ -110,142 +174,170 @@
    "reason": "They talked about the store before any screen was shared, but nothing specific was reflected back.",
    "evidence": {
     "quote": "tell me a little about the store"
-   }
+   },
+   "next": "Say one specific thing from her story back to her before your own background."
   },
   "S02": {
    "score": 2,
    "reason": "Said what the call would cover, invited interruptions and got a spoken yes.",
    "evidence": {
     "quote": "Stop me anytime. Does that sound fair?"
-   }
+   },
+   "next": "Say what the call covers, invite them to stop you, and wait for the yes."
   },
   "S03": {
    "score": 0,
-   "reason": "The recording and the links were never promised."
+   "reason": "The recording and the links were never promised.",
+   "next": "Promise the recording and every link before the first data screen."
   },
   "S04": {
    "score": 1,
-   "reason": "Asked about the store and new customers a day; where they come from was volunteered, and role and who decides were not asked."
+   "reason": "Asked about the store and new customers a day; where they come from was volunteered, and role and who decides were not asked.",
+   "next": "Ask her role, how many stores and who else decides before the screen goes up."
   },
   "S05": {
    "score": 1,
    "reason": "Asked for the count but never repeated the number back.",
    "evidence": {
     "quote": "How many new customers would you say walk in on a normal day?"
-   }
+   },
+   "next": "Say her number back to her: fifteen new faces a day."
   },
   "S06": {
    "score": 0,
-   "reason": "Learned another owner decides only after the price, and without asking. Who runs their marketing was never asked."
+   "reason": "Learned another owner decides only after the price, and without asking. Who runs their marketing was never asked.",
+   "next": "Ask who decides, and who runs their marketing now, before the price."
   },
   "S07": {
    "score": 2,
    "reason": "Good news first, then the phrase they do not rank for, stated plainly.",
    "evidence": {
     "quote": "The gap is weed near me."
-   }
+   },
+   "next": "Keep the good news first, then the gap in one plain sentence."
   },
   "S08": {
    "score": 2,
-   "reason": "The weak number came about two minutes in, well inside the target."
+   "reason": "The weak number came about two minutes in, well inside the target.",
+   "next": "Keep getting to their weak number inside the first few minutes."
   },
   "S09": {
    "score": 0,
-   "reason": "The missing phrase was never sized."
+   "reason": "The missing phrase was never sized.",
+   "next": "Show Google Trends for her state and read the three scores aloud."
   },
   "S10": {
    "score": 0,
-   "reason": "The gap was never turned into customers missed per day."
+   "reason": "The gap was never turned into customers missed per day.",
+   "next": "Turn the gap into customers missed a day, from her own count."
   },
   "S11": {
    "score": 0,
-   "reason": "The current site was not covered."
+   "reason": "The current site was not covered.",
+   "next": "Give her site's load time on a phone, from a dated scan."
   },
   "S12": {
    "score": 0,
-   "reason": "The site already built for them was not shown."
+   "reason": "The site already built for them was not shown.",
+   "next": "Show the site built for her store, with its measured speed, before the price."
   },
   "S13": {
    "score": 0,
-   "reason": "The agency rank was not shown."
+   "reason": "The agency rank was not shown.",
+   "next": "Show the agency rank on screen, and say why you picked her store."
   },
   "S14": {
    "score": 1,
    "reason": "Gave the guarantee periods but not semi exclusivity.",
    "evidence": {
     "quote": "the rankings are guaranteed at three, six and twelve months"
-   }
+   },
+   "next": "Give the guarantee first, then semi exclusivity, each in the approved words."
   },
   "S15": {
    "score": 0,
-   "reason": "The chart and the case were not shown."
+   "reason": "The chart and the case were not shown.",
+   "next": "Read the 4/20 chart before and after, then the Las Vegas case with its caveat."
   },
   "S16": {
    "score": 0,
-   "reason": "No client result was shown."
+   "reason": "No client result was shown.",
+   "next": "Show a client result from her state, or say plainly there is none."
   },
   "S17": {
    "score": 0,
-   "reason": "The packages went up but no price was said aloud."
+   "reason": "The packages went up but no price was said aloud.",
+   "next": "Read the price off the slide while it is on screen."
   },
   "S18": {
    "score": 2,
-   "reason": "After the packages went up the prospect spoke next, and no discount was raised."
+   "reason": "After the packages went up the prospect spoke next, and no discount was raised.",
+   "next": "After the price, keep stopping and letting her speak first."
   },
   "S19": {
    "score": 0,
-   "reason": "The packages appeared with about two minutes left, far short of ten."
+   "reason": "The packages appeared with about two minutes left, far short of ten.",
+   "next": "Have the packages up with at least ten minutes left."
   },
   "S20": {
    "score": 1,
-   "reason": "The fix question got a direct yes; the cost question got a slide but no figure."
+   "reason": "The fix question got a direct yes; the cost question got a slide but no figure, and the question about other stores got no answer.",
+   "next": "Answer every question in your first sentence before you move on."
   },
   "S21": {
    "score": 0,
-   "reason": "Never invited questions after the packages."
+   "reason": "Never invited questions after the packages.",
+   "next": "Ask for questions after the packages, then wait for the answer."
   },
   "S22": {
    "score": 1,
-   "reason": "A tie down at the agenda only."
+   "reason": "A tie down at the agenda and at the booking, and none after the gap or the packages.",
+   "next": "Add a tie down after the gap and after the packages, and wait for the reply."
   },
   "S23": {
    "score": 0,
-   "reason": "Their reaction was not checked at the set points."
+   "reason": "Their reaction was not checked at the set points.",
+   "next": "Check her reaction after her numbers, before the pitch and after the price."
   },
   "S24": {
    "score": 1,
    "reason": "A day and both owners, but no time.",
    "evidence": {
     "quote": "Can we put fifteen minutes on the calendar for Thursday so you can both see it?"
-   }
+   },
+   "next": "Book a day, a time and who will be there, and say all three aloud."
   },
   "S25": {
    "score": 0,
-   "reason": "Nothing was promised to be sent."
+   "reason": "Nothing was promised to be sent.",
+   "next": "Say what you will send and by when before you hang up."
   },
   "S26": {
    "score": null,
-   "reason": "This sample call has only three stills, which cannot show every slide.",
-   "ask_james": "Only three stills, so the slides cannot all be checked."
+   "reason": "This sample call has only a few stills, which cannot show every slide.",
+   "ask_james": "Only a few stills, so the slides cannot all be checked."
   },
   "S27": {
    "score": null,
-   "reason": "This sample call has only three stills, which cannot show the whole screen share.",
-   "ask_james": "Only three stills, so the screen cannot be checked end to end."
+   "reason": "This sample call has only a few stills, which cannot show the whole screen share.",
+   "ask_james": "Only a few stills, so the screen cannot be checked end to end."
   },
   "S28": {
    "score": 1,
-   "reason": "Six minutes against a target of thirty; the prospect spoke a little over a quarter of the words."
+   "reason": "Six minutes against a target of thirty; the prospect spoke a little under a third of the words.",
+   "next": "Plan the call to run closer to thirty minutes, with room for her questions."
   }
  },
  "checklist": [
   "Say the package price aloud while the slide is on screen.",
   "Repeat their new customer count back to them.",
+  "Answer every question before you move on.",
   "Ask who decides before the price slide.",
   "Book the next step with a day, a time and who will be there."
  ],
  "ask_james": [
-  "This sample has only three stills, so the two screen lines are left open."
+  "This sample has only a few stills, so the two screen lines are left open.",
+  "Whether to read one package first or all three."
  ],
  "method": "Made by the call audit self test from a made up call. Every quote was checked against that call's transcript."
 }

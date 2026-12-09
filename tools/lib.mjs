@@ -100,12 +100,16 @@ export const secsOf = (t) => {
 
 // Every word of the transcript with the second it was said, built from the recording's own cue
 // data. This is what lets a quote be checked word for word and timed without anybody typing a time.
+// Money and percent signs count as words, so a quote cannot add a $ or a % that was never said: in an
+// audit that checks spoken figures against slides, "$59" for a spoken 59 is a wrong quote.
 export const normWords = (s) => String(s).toLowerCase()
-  .replace(/[\u2018\u2019']/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+  .replace(/[\u2018\u2019']/g, '')
+  .replace(/\$/g, ' usd ').replace(/£/g, ' gbp ').replace(/€/g, ' eur ').replace(/%/g, ' pct ')
+  .replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
 
 export function wordIndex(cuesFile) {
   const W = [];
-  const data = JSON.parse(fs.readFileSync(cuesFile, 'utf8'));
+  const data = readJsonOrStop(cuesFile, 'cues.json in ' + path.dirname(cuesFile) + ' (prepare the call again with tools/prep.mjs)');
   for (const p of data.props.transcriptCues.flat()) {
     for (const c of (p.cues && p.cues.length ? p.cues : [p])) {
       const ws = normWords(c.text);
@@ -119,18 +123,40 @@ export function wordIndex(cuesFile) {
 // Finds a quote in the transcript word for word. Returns the second it starts, or null.
 // Null is never papered over by a caller: a quote that cannot be found does not go on a page.
 export function findQuote(W, quote) {
+  const all = findQuotes(W, quote, 1);
+  return all.length ? all[0] : null;
+}
+
+// Every place the same words were said, as the second each one starts, in call order. Words said more
+// than once need the page to say which time it means (its "near"), or a link could open the wrong one.
+export function findQuotes(W, quote, most = Infinity) {
   const q = normWords(quote);
-  if (!q.length) return null;
-  for (let i = 0; i + q.length <= W.length; i++) {
+  const out = [];
+  if (!q.length) return out;
+  for (let i = 0; i + q.length <= W.length && out.length < most; i++) {
     let ok = true;
     for (let j = 0; j < q.length; j++) if (W[i + j].w !== q[j]) { ok = false; break; }
-    if (ok) return W[i].t;
+    if (ok) out.push(W[i].t);
   }
-  return null;
+  return out;
 }
 
 export const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 export const writeJson = (f, v) => fs.writeFileSync(f, JSON.stringify(v, null, 1));
+
+// A JSON file that may hold the recording link (cues.json does, and a page.json might), read so that a
+// damaged one is reported without a word of what it holds. Left to itself, Node prints the stretch of
+// text a bad JSON file stopped on, and that can be the link. Only where it stopped is said.
+export function readJsonOrStop(f, what) {
+  try {
+    return readJson(f);
+  } catch (e) {
+    const where = String((e && e.message) || '').match(/line \d+ column \d+|position \d+/);
+    const missing = e && e.code === 'ENOENT';
+    console.error(what + (missing ? ' is missing' : ' is damaged' + (where ? ' (at ' + where[0] + ')' : '')) + ' and cannot be read.');
+    process.exit(1);
+  }
+}
 
 // A call's call.json, or {} when there is none. It holds the recording link, so a damaged one is reported
 // without a word of what it holds: left to itself, Node prints the line a bad JSON file stopped on, and in
