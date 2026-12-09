@@ -39,7 +39,10 @@ const info = await page.evaluate(async () => {
   let duration = 0;
   if (v) {
     v.muted = true;
-    if (v.readyState < 1) { try { await v.play(); } catch { /* autoplay refused, readyState still climbs */ } }
+    // play() never settles on a video element with no source, so it gets five seconds and no more.
+    if (v.readyState < 1) {
+      try { await Promise.race([v.play(), new Promise((r) => setTimeout(r, 5000))]); } catch { /* autoplay refused, readyState still climbs */ }
+    }
     for (let i = 0; i < 100 && !Number.isFinite(v.duration); i++) await new Promise((r) => setTimeout(r, 200));
     v.pause();
     duration = Number.isFinite(v.duration) ? v.duration : 0;

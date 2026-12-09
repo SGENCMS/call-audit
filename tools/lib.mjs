@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 export const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -57,6 +58,21 @@ export function needChrome() {
 }
 
 export const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+// How much of a recording's start was trimmed, in words a rep can count back with: "7 minutes and 43
+// seconds", never rounded to whole minutes, which can leave a rep most of a minute off. A trim under a
+// minute and a half is said in seconds. No colon, so it reads as words and not as a typed clock time.
+export const trimSpan = (off) => {
+  const r = Math.round(Number(off) || 0);
+  if (r < 90) return r + ' seconds';
+  const m = Math.floor(r / 60); const s = r % 60;
+  return m + ' minute' + (m === 1 ? '' : 's') + (s ? ' and ' + s + ' second' + (s === 1 ? '' : 's') : '');
+};
+
+// The last whole second a still can be taken at. tools/grab-frames.mjs skips any second within one
+// second of the end, where a seek draws nothing, so the last one or two seconds of a recording cannot be
+// taken: 38 on a 40 second recording, 1499 on one of 1500.4 seconds.
+export const lastStill = (len) => (len ? Math.ceil(len - 1) - 1 : Infinity);
 
 // A recording has two clocks, the transcript's and the video's. When a recording is cut after it was
 // transcribed, Fathom drops the lines that were cut but keeps the original times on the rest, so the
@@ -115,3 +131,51 @@ export function findQuote(W, quote) {
 
 export const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 export const writeJson = (f, v) => fs.writeFileSync(f, JSON.stringify(v, null, 1));
+
+// A call's call.json, or {} when there is none. It holds the recording link, so a damaged one is reported
+// without a word of what it holds: left to itself, Node prints the line a bad JSON file stopped on, and in
+// call.json that can be the link. Only where it stopped is said.
+export function readCall(dir) {
+  const f = path.join(dir, 'call.json');
+  if (!fs.existsSync(f)) return {};
+  try {
+    return readJson(f);
+  } catch (e) {
+    const where = String((e && e.message) || '').match(/line \d+ column \d+|position \d+/);
+    console.error('call.json in ' + dir + ' is damaged' + (where ? ' (at ' + where[0] + ')' : '')
+      + ' and cannot be read. Prepare the call again with tools/prep.mjs.');
+    process.exit(1);
+  }
+}
+
+// The gate's receipt. When the gate passes a page it records a fingerprint of the exact text it wrote,
+// and the builder refuses a page.json that does not match it, so a page edited after it passed, or never
+// put through the gate at all, is never built.
+export const gatePassFile = (dir) => path.join(dir, 'audit', 'gate-pass.json');
+export const fingerprint = (text) => crypto.createHash('sha256').update(text).digest('hex');
+
+// A still is named by its second on the VIDEO clock, the same way prep names a frame, so a still and a
+// frame taken at the same second are the same file name.
+export const stillName = (sec) => 'f' + String(sec).padStart(5, '0') + '.jpg';
+
+// A recording link is a secret. Anything about to be printed that might hold one goes through this.
+export const noLinks = (s) => String(s ?? '').replace(/https?:\/\/[^\s"'<>]+/g, '[link]');
+
+// The same for text that may hold one particular recording link: it is masked with and without its
+// https:// in front, and so is its last part on its own, which is the secret part. Any other web address
+// and any Fathom share address written without https:// are masked as well.
+export const maskShare = (share) => {
+  const full = String(share || '').trim();
+  const bare = full.replace(/^https?:\/\//, '');
+  const token = bare.split(/[/?#]/).filter(Boolean).slice(1).pop() || '';
+  return (s) => {
+    let out = String(s ?? '');
+    for (const secret of [full, bare, token.length >= 8 ? token : '']) if (secret) out = out.split(secret).join('[link]');
+    return noLinks(out).replace(/fathom\.video\/share\/[^\s"'<>]+/gi, '[link]');
+  };
+};
+
+// How a printed command should name a call: by its bare name when it sits in calls/ beside this skill,
+// by its full path otherwise, so the command works when it is pasted back.
+export const callArg = (dir) => (path.resolve(path.dirname(dir)) === path.resolve(SKILL, 'calls')
+  ? path.basename(dir) : '"' + dir + '"');

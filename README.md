@@ -1,10 +1,11 @@
 # Call audit
 
 Audits one of your recorded demo calls against the Dispenza demo standard. You get back a page you
-can read in ten minutes: what went well, what to change and the line to say next time, the questions
-the prospect asked and the answer to each, and all twenty eight scorecard lines marked. Every quote
-on the page is checked word for word against your recording, so you can jump to the moment and
-hear it yourself.
+can read in ten minutes, in the dark Dispenza look: the three things to start with on your next
+call, what went well, what to change and the line to say next time, the questions the prospect asked
+and the answer to each, and all twenty eight scorecard lines marked. Every quote on the page is
+checked word for word against your recording, and its time opens your recording at that moment, so
+you can hear it yourself. Where what was on screen matters, a still of the screen sits under it.
 
 It runs on your own computer, inside Claude Code.
 
@@ -130,7 +131,8 @@ the sheet of frames. It downloads no browser.
 
 It runs a whole audit on a made up sample call, checks the safety gate refuses what it should,
 opens the finished page in Chrome, and checks Chrome can play the video format Fathom uses. Nothing
-leaves the machine except one check that fathom.video can be reached.
+leaves the machine except one check that fathom.video can be reached and, when it can, one load of
+the sample page's fonts from Google Fonts.
 
 Each check prints one line starting `ok`, `WARN` or `FAIL`. **It passed only if the command exits 0
 and its last line starts `ALL CHECKS PASSED`.** A `WARN` line is not a failure, but tell the user
@@ -147,7 +149,8 @@ Say it is installed and tested, and that they run it by typing `/call-audit` fol
 recording's share link. If `/call-audit` does not show up when they type it, they need to restart
 Claude Code. Then open the sample page the self test built, so they can see what an audit looks
 like: `start "" ~/.claude/skills/call-audit/calls/_selftest/audit/audit.html` on Windows, or
-`open ~/.claude/skills/call-audit/calls/_selftest/audit/audit.html` on a Mac.
+`open ~/.claude/skills/call-audit/calls/_selftest/audit/audit.html` on a Mac. Its times point at a
+made up recording, so they will not play anything; on their own audits they open their own recording.
 
 ### Updating
 
@@ -172,17 +175,25 @@ set sharing to anyone with the link, and try again. If it opens but shows no tra
 recording has not finished processing yet. Wait and try again.
 
 **"GATE FAILED"**: the safety check doing its job. Something on the page did not match the
-recording. Claude fixes it and runs it again. Nothing unchecked reaches you.
+recording. Claude fixes it and runs it again. Nothing unchecked reaches you: the page is only ever
+built from exactly what the gate passed.
 
 **A CLOCK NOTE**: the start of the recording was trimmed after it was transcribed. Nothing to fix.
 The audit shows every quote at its transcript time and at its time in the video.
 
 **A CLOCK WARNING**: the recording was edited somewhere other than the start after it was
-transcribed. The audit still runs, but quote times come from the transcript and may not match the
-video, so search the transcript for the words.
+transcribed. The audit still runs, but quote times come from the transcript, may not match the
+video and are not links, so search the transcript for the words.
 
 ## What leaves your computer
 
 The tools upload nothing. They read your recording's share page the way your own browser does, and
 everything they write stays in `~/.claude/skills/call-audit/calls/`. No key, no login. Claude reads
 the transcript the same way it reads any file you work on with it.
+
+The page is one file. When it is opened on a computer that is online, it loads its fonts from
+Google Fonts, as most web pages do; that request carries nothing from the audit, and offline the
+page uses the computer's own fonts and reads the same. Every time on the page links to your own
+recording, so anyone you forward the page to gets that link too, and can watch the recording if
+its sharing lets them. The stills are pictures of your screen inside the page, so they travel with
+it as well.

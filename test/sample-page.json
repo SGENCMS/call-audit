@@ -5,12 +5,31 @@
  "lead": [
   "A short, friendly call that found the gap fast and got a next step, but the price was never said out loud and the call ended before any proof. This is a made up call that ships with the skill, so this page is a sample of what an audit looks like."
  ],
+ "start_with": [
+  {
+   "headline": "Say the price out loud",
+   "text": "Read the figure off the packages slide while it is on screen, then stop and let them answer."
+  },
+  {
+   "headline": "Say their number back",
+   "text": "They told you fifteen new faces a day. Repeat it to them before you show the gap, so the gap is measured in their own customers."
+  },
+  {
+   "headline": "Ask who decides before the price",
+   "text": "You learned about the co-owner only after the packages went up. Ask who else decides in the first few minutes."
+  }
+ ],
  "went_well": [
   {
    "headline": "Good news first, then the gap",
    "why": "You opened their numbers on what they do well, then named the phrase they are missing in plain words. That order keeps an owner listening instead of defending.",
    "evidence": {
     "quote": "Good news first. You rank in the top three for dispensary near me across most of your map."
+   },
+   "still": {
+    "video_second": 85,
+    "caption": "The map was up with nearly every spot green, so the good news was on screen while you said it.",
+    "small": false
    }
   },
   {
@@ -18,6 +37,13 @@
    "why": "You said what the call would cover, invited them to stop you, and asked for agreement before showing anything.",
    "evidence": {
     "quote": "Stop me anytime. Does that sound fair?"
+   }
+  },
+  {
+   "headline": "They talked first",
+   "why": "You asked about the store before any screen went up, so the call opened on their business and not on your slides.",
+   "evidence": {
+    "quote": "tell me a little about the store"
    }
   }
  ],
@@ -28,7 +54,17 @@
    "evidence": {
     "quote": "Let me put the packages up so you can see them side by side."
    },
-   "next_time": "Read the figure off the slide while it is on screen: Marketing Pro is $4,200 a month for the first location."
+   "next_time": "Read the figure off the slide while it is on screen: Marketing Pro is $4,200 a month for the first location.",
+   "still": {
+    "video_second": 240,
+    "caption": "The packages slide was up with every figure on it, yet the one they asked about was never said aloud.",
+    "crop": {
+     "left": 40,
+     "top": 70,
+     "width": 960,
+     "height": 600
+    }
+   }
   },
   {
    "headline": "Pin down the time, not just the day",
@@ -37,8 +73,22 @@
     "quote": "Can we put fifteen minutes on the calendar for Thursday so you can both see it?"
    },
    "next_time": "Offer two times: Thursday at ten or at two, which works for you both?"
+  },
+  {
+   "headline": "Promise the recording and the links",
+   "why": "The recording and the links were never promised, so they left with nothing to go back to after the call.",
+   "next_time": "Before the first data screen, say: I am recording this, and after the call I will send you the recording and every link I show you."
   }
  ],
+ "next_meeting": {
+  "title": "Before Thursday",
+  "intro": "Both owners see it on Thursday. Have these settled first.",
+  "items": [
+   "A time for Thursday, because only the day was agreed.",
+   "The package you will show them, with its price read off the packages slide.",
+   "What the co-owner will want to see, so the call answers them too."
+  ]
+ },
  "questions": [
   {
    "asked": "What it would cost",
@@ -46,7 +96,12 @@
     "quote": "What would it cost us?"
    },
    "how_it_went": "You moved to the packages slide, which was right, but did not say the figure.",
-   "say_next_time": "Read the price off the packages slide in front of you, then stop and let them answer."
+   "say_next_time": "Read the price off the packages slide in front of you, then stop and let them answer.",
+   "still": {
+    "video_second": 215,
+    "caption": "The speaking bars are on the store owner's tile as they ask what it would cost, so the question is theirs.",
+    "small": true
+   }
   }
  ],
  "scores": {
@@ -80,7 +135,7 @@
    }
   },
   "S06": {
-   "score": 1,
+   "score": 0,
    "reason": "Learned another owner decides only after the price, and without asking. Who runs their marketing was never asked."
   },
   "S07": {
@@ -170,13 +225,13 @@
   },
   "S26": {
    "score": null,
-   "reason": "This sample call has no screen frames.",
-   "ask_james": "No frames, so the slides cannot be checked."
+   "reason": "This sample call has only three stills, which cannot show every slide.",
+   "ask_james": "Only three stills, so the slides cannot all be checked."
   },
   "S27": {
    "score": null,
-   "reason": "This sample call has no screen frames.",
-   "ask_james": "No frames, so the screen cannot be checked."
+   "reason": "This sample call has only three stills, which cannot show the whole screen share.",
+   "ask_james": "Only three stills, so the screen cannot be checked end to end."
   },
   "S28": {
    "score": 1,
@@ -190,7 +245,7 @@
   "Book the next step with a day, a time and who will be there."
  ],
  "ask_james": [
-  "This sample has no screen frames, so the two screen lines are left open."
+  "This sample has only three stills, so the two screen lines are left open."
  ],
  "method": "Made by the call audit self test from a made up call. Every quote was checked against that call's transcript."
 }

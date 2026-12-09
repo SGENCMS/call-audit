@@ -1,12 +1,14 @@
 // Prepares ONE of your recorded calls so it can be audited. Read-only against the recording.
 //
 // usage:
-//   node tools/prep.mjs --share <fathom share link> [--frames 16]
-//   node tools/prep.mjs --transcript <file.txt>            (when you already have a transcript)
+//   node tools/prep.mjs --share <fathom share link> --name <short name> [--frames 16]
+//   node tools/prep.mjs --transcript <file.txt> --name <short name>   (when you already have a transcript)
 //
 // Writes into calls/<name>/ beside this skill:
 //   transcript.txt   every line with the second it was said
-//   cues.json        the recording's own timing data, which is what lets a quote be timed
+//   cues.json        the recording's own timing data, which is what lets a quote be timed. Only the lines,
+//                    their speaker labels and times, and the title and start of the call: not the share
+//                    page's own copy, which also holds the link, the video's addresses and email addresses
 //   notes.md         the recording's own summary, if the page carries one
 //   frames/          evenly spaced stills, so a number said out loud can be checked against the slide
 //   sheet.jpg        all those stills on one sheet, which is the quickest way to read a call
@@ -15,7 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
-import { SKILL, mmss, writeJson, clockOf } from './lib.mjs';
+import { SKILL, mmss, writeJson, clockOf, maskShare } from './lib.mjs';
 
 const argOf = (f) => { const i = process.argv.indexOf(f); return i > -1 ? process.argv[i + 1] : null; };
 const SHARE = argOf('--share');
@@ -23,7 +25,7 @@ const TRANSCRIPT = argOf('--transcript');
 const NAME = argOf('--name');
 const FRAMES = Number(argOf('--frames')) || 16;
 if (!SHARE && !TRANSCRIPT) {
-  console.error('usage: node tools/prep.mjs --share <link> [--frames 16]');
+  console.error('usage: node tools/prep.mjs --share <link> --name <short name> [--frames 16]');
   console.error('   or: node tools/prep.mjs --transcript <file.txt> --name <short name>');
   process.exit(1);
 }
@@ -52,7 +54,16 @@ if (TRANSCRIPT) {
 
 // ------------------------------------------------------------------ a share link
 const shareDir = path.join(OUT, '_share');
-const info = run(path.join(SKILL, 'tools', 'share-info.mjs'), [SHARE.split('?')[0], shareDir]);
+let info = '';
+try {
+  info = run(path.join(SKILL, 'tools', 'share-info.mjs'), [SHARE.split('?')[0], shareDir]);
+} catch (e) {
+  // The link is on share-info's command line, and Node repeats a failed command line in its error, so
+  // only what share-info itself said is passed on, with the link masked.
+  const said = maskShare(SHARE.split('?')[0])(String(e.stderr || '') + '\n' + String(e.stdout || ''));
+  console.error('the share page could not be read: ' + (said.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 2).join(' ') || 'share-info stopped'));
+  process.exit(1);
+}
 const videoLen = Number((info.match(/"duration":([0-9.]+)/) || [])[1] || 0);
 
 let cuesFile = null; let notesFile = null;
@@ -68,11 +79,25 @@ if (!cuesFile) {
   console.error('no transcript, the recording has not finished processing yet.');
   process.exit(2);
 }
-fs.copyFileSync(cuesFile, path.join(OUT, 'cues.json'));
-
 const raw = JSON.parse(fs.readFileSync(cuesFile, 'utf8'));
 const paras = raw.props.transcriptCues.flat();
 const call = raw.props.call || {};
+// Only what the audit uses goes to disk: each line's words, speaker label and times, and the call's title
+// and start. The share page's own copy also holds the share link, the addresses of the video and audio
+// files and every speaker's email address, so it is not copied as it is.
+const keep = (c) => ({ text: c.text, speaker_name: c.speaker_name, start_time: c.start_time, end_time: c.end_time });
+writeJson(path.join(OUT, 'cues.json'), {
+  props: {
+    call: { title: call.title || '', started_at: call.started_at || '' },
+    transcriptCues: raw.props.transcriptCues.map((group) => (Array.isArray(group) ? group : [group])
+      .map((p) => ({ ...keep(p), ...(Array.isArray(p.cues) ? { cues: p.cues.map(keep) } : {}) }))),
+  },
+});
+// The day the call was recorded, on this computer's own calendar, so an evening call does not turn into
+// the next day as it would on the clock the share page uses. Empty when the share page does not say.
+const started = call.started_at ? new Date(call.started_at) : null;
+const recordedOn = started && !Number.isNaN(started.getTime())
+  ? started.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
 const words = {}; const secs = {};
 const lines = paras.map((p) => {
   const w = p.text.trim().split(/\s+/).filter(Boolean).length;
@@ -132,6 +157,7 @@ const C = clockOf(first, last, videoLen);
 writeJson(path.join(OUT, 'call.json'), {
   slug,
   title: call.title || '',
+  recorded_on: recordedOn,
   share: SHARE.split('?')[0],
   video_seconds: videoLen,
   transcript_first_second: Number(first.toFixed(1)),
@@ -149,6 +175,7 @@ writeJson(path.join(OUT, 'call.json'), {
 fs.rmSync(shareDir, { recursive: true, force: true });
 console.log('prepared ' + path.relative(SKILL, OUT));
 console.log('  ' + paras.length + ' paragraphs, ' + mmss(videoLen) + ' of video, ' + have.length + ' frames');
+console.log('  recorded ' + (recordedOn || 'on a day the share page does not give: ask the rep, never guess'));
 // Only a transcript running PAST the video means a cut. The old check also fired when the video ran
 // on after the last word, which is just a recording left going, and called it trimmed.
 if (C.clock === 'front_trim') {

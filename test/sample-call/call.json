@@ -1,6 +1,7 @@
 {
  "slug": "sample-call",
  "title": "Sample Dispensary demo (made up for the self test)",
+ "share": "https://fathom.video/share/selftest-sample",
  "video_seconds": 360,
  "transcript_first_second": 5,
  "transcript_last_second": 350,
